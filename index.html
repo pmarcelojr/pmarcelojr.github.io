@@ -271,6 +271,16 @@
     .quote{padding:26px 22px}
     .foot-grid{grid-template-columns:1fr;gap:28px}
   }
+
+  .nav-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .lang-switch{display:inline-flex;align-items:center;background:var(--panel);border:1px solid var(--line);
+    border-radius:999px;padding:3px;flex:none}
+  .lang-btn{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:transparent;cursor:pointer;
+    font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;font-weight:700;letter-spacing:.04em;
+    color:var(--muted);transition:background .18s,color .18s}
+  .lang-btn:hover{color:var(--ink)}
+  .lang-btn.is-active{background:var(--accent-strong);color:var(--accent-ink)}
+  @media (max-width:860px){ .nav-right{gap:8px} .lang-btn{padding:0 14px} }
 </style>
 </head>
 <body>
@@ -280,13 +290,19 @@
       <img src="data:image/webp;base64,UklGRsgsAABXRUJQVlA4ILwsAADQ3QCdASoAAgACPikUiUMhoSEhotUpGDAFCWdtJ1Z5ooTDga55fkhiDyDqmp+rnt8wPfML+SvBe9h/Wv7f+rn9t/7/+X+viWr7gfuv/cu1Tbd9oHw4+F/ln9g/nv7cf1P///+n7p84B/DP4t/af7l+1n9j/////8VPmD/VX9pvdk9J3+G/Yz3AP6H/ZP+n64fsgegB+w/q2/7L/0f7z4Rv2X/9f+p+BP9X/+H+f/yAf//fTfiP/49JXxX/j/zP5R+6vvI9lewv7i9n2Jf8h+6P5/8sfxv6geAL+P/zL/M/kp+Q/OPgC+t3/B/NL0Etd3IB/W7/U8iRQH/O/q1/23/e/yvoe/Of8j/3/9B8Bv8y/sX+1/vv7t/5P///XD7R/3U9nT92BSrgnJLzb8ESX6IX6V5boC3Wax5mH9dn6WiZpvqYA0Ysur0Ydaeb6X1HUS21Lp8zLiMLleY/8lasn6bv0to+FDSTeels7CCh6wKc/Qb6IQOPLL/dzUjIXqF8Dh3du8Dm2uhWm9KZMl3q6j4754YhEDZ4diaV4y3OgOfcPzW6qopWmySVfNl43BSe9Rr4GP1zDkgI0TaupRaolKeIqU1+4YUmhCzWZ7dDKYQ6v+lBiavPoqAoT59XI061RfyDp4Qky2sapapZ6Realz881dOWbn9LB3uldagpmei423OlwqKqz04NS4Yuzt+iyoH6WIxkS19dvLqm5/LBVCSAhYY+wDW/ADOtSEVZvDXzPdAqU2tTcWvGRYjIfKK0c///wXmYHBF+Qb+MP/ESyzjcqav3gbVoSRQ/tMtaayGuvnmBDKHvXjAcGAqdyky9V9NB72YJo+ePaCoH0nvP7byGqFgarI5c3yYHVI05ptwtRbQ9JHdZGOTxmn7kQmVeiJsOZ1kB1zfs9GWaApDfWrFk1+VTnPsR+dmFdP4TgNBZZVHrA7vmWOa2cRDVCdh6J/rzNe/u2q7waa/r8gjmKeB66sIoWCdKLsnAdRXbZflH8w0h2/wjPGED+CWD/pbO6hOJgVfs1Ou4AoVhhlcW4gMz+yaML+gdm+50DEizNmgJtav0tKLUcMUPYcwre7T1OmTpJgrWY/3LFPktGLV9CIFJwEpdx6jSiFg1i4ygU1XJyFghfSQGGXPkFoHkP79S1f9sr/5bcQIQs9iOa6kFznW4etccHF8GStkM7inrl15Yz4DXnPxePeOUJXTNb7gTP/6fRjaGnJdysjYSxx8aszeB5vdtWeP9o2t0I1U3wGFEGUjU8enzgXqC+RFR8pv70VMuPRC+8BF4gsJnutFtmNaR7Ysdng+K4tFuGXPSxDsUpdqERLBnEovLmvXWvvA6q0r2/L4RGzUJHhaEW9uyr5Qd9UbYriR4MDW1BGLpXIJka/wmWQQQufAmeKyiY5GVzknDg+QeKWBvy6PIWQZGadvSPqJq8Vf92uqSXGvkhmsqrvkJLPfmgmGDk7KmJB7e0sBaq74Z1MIVY8YeoRy+eXCkqAumgFL6bJtmJyieSELMRBEikzG9arm93uNtA+fYCl6hvaUA0+3cJx26WkBPH/N6F8/eO6K7VNtW2mByEG4oZF7smgtyXgPUunYxx8hSYhVFLSd8eBXckOH1iOXzzYb54tQMCEdqCtHBTPF0O8i0OqL/BJDCOQnQRC7GjPPgzfm96ZYV0a10GvL5lHxEvJJXJQ1WZ/k95wQCirK+CuFP7o4c+lGcCdM7mi2ny2mB6TED+2vKZY6u4gnfbUMbhLhlRuo0MjAfCwVuBpT1d8ZzZWQUKnGgoACvFiriyf1NX5p4uOah8iF3bVlnl0cTG9s0+3fFXdnlYwY3cqk3krwIqaFf7dtW04njy1qscS5x+3AXRyeHd8k7VP35Etx8HPT9s/OaXaT1eVtcmUJUBQuf6mMJD6CTkgtXefRxd4GMkfJ8idd+X5ce5skpBi87qGmLrg+WYDHUsruouK0hrMB5S4SFJBWVIniVnCoxdFtymGQlGAKv4d3XZIRtMb/tMPXByOQQIICic68ikgexJnZZWxUL8AvL7EKp/+KtvrQ1RhhwPIxdJzaaM2FDcNPJz+y1gDxodpl05M5TB8pa1B9abuuw1LP+19z31nsrfpKC+aqx1kT7VGDOS4J7X8LanGvjErOB+EDtMk4tbiOZLKtTzC1WnQiEk+vgely8AYTC8d6lbKuSjvSvihIh0BnIJrPrs4wzT/9khcnQ9CDs9edOzDyoTmtrYYnOV/av3z1xYcqW73SZobYmPxdtMT7Wli5jc/PbNEUIs1rA5ra6puScUKq3bB8Ckspey2kwAN1nPihLxESdI0u2jcOX/RCo5F49cFkp1MgODzK/TIkIfno0yqwj24LTOY29jECLb3liBf7vWCqUDjAAAP79zS7pN3QEusLTqa7G9kBW+Hp175VJsx3zd3gRnKR1Sbh78HfAnB+9DN9XAUxnmsQV7RfoKHkoPpd/ccggcIMdMuVOpOr/pcMS1VMFSbrYuS0naZlRkAYvFvbDKNFmwqSd8S19xt3AtMGexTyExtlYRvreXaxQkkbtFBKQdIg7b4vOFt13C7rgQDpM9sRaOWBUrEdFs6yNSjO8k1AH5I6B7VfAyILTDxmUbuo0HFOuP1DWN7Z6bT4DYqmTPG1Xh5A4tNmaeEwx/htGRQtJwY+tGkqK9pMLgWlMRIGMpnofrXBgAr7bZ7LwttyMFY3lps8xgzldzfemFxejhZlSdM0soB9kSzGgEEy57dyHQitFl7QSwAj1cB2mMcjmeSpR7iSWEBZI5KdUY6T2Y4s7LtA+aarucqTnR9wxC0y2Fy3ZRjHjxh0u9nMuWLq07Wv3IrCjM2xk8e0ReDvoQw/tQrkzEyVwNSEunaBfg+P6SJLojiOWfFiG3i9F4ouARsMrsZ9Pcu1Zi5jAph7XC+KBd72k0TOz/aKgwJfmFsTLZA/aqlDjE7xTz5Jm9gNDyCQZbBzhpMVr8UI+XKk7IdkyNSrKSYcQsRSrZoU9qNNiynYmyCMp1UmRzyjE8T3wbspSIQn+G9nkcQi85uHs0T4CISozedemDl88TqZ+8khxiut9eUe84M+MnQSv2KgNEN6jHHIFMsMriEd66L/Sot2pM/H08Tl85MXQ8hSzdPsD2BUt1mKkG44K8D3ZxOAXgIWfbiSaaQ+FcQWgbqYCZT1vx9D4Qp60dhUo00SB+LTzD4zACnQJgPy2YjxIs10cFvcUpuEDIL3+awutU52Ah/mPDZy/Y8GDMqdEeBH8/J4XX7B2ozDorFh58JslUZg2D7PYJOA7uPNrUKkYJIH9PFy8IYlHryXaBeHxKIv9SZ7R8Rl2aFMNsMY71yaukrPgTKx6nhHRKBkX2kU9aRUDh4yiMZPy+O2GgrBUwrDaF0p94dvY5l97+AUBehwGfCp/HLHMg7Do59ul1YX2DXpcyS6QWmbpnWMauEGE1G7I0uPLurx3J31gYiMoFEjVb2TE9lttMbrNvLAmWSeB0urx7IaJAKoCevO3lSkhvFACGkLkrozg0coSXClEyKFM0mnA0Vck3JTZSWYxUU0q6x5P3UwcJwOgmZPmHrxaYKQ2uHKZaO1vIcs0/Qs31qOgfVJmeVnsLfGf/LcIkaQCp5p3lgwkdKmTSPwi4nyV8pBLRC7GHUKmomVH2Fmx9UFEyn+XniKV1hR7hz0ztdNMWrtNTP7wC/Url02riUmjvHKz8Xfbfmr9bWzEIWgQKVzvTEfMnw2opGUFV3WVKMMt1r4j4r1wKPHmLz9bDNm8i1bUr6l4QKHj6Ohmu94iJphvhvLjjNJO+tfYJXUXsrjyeR3Sl+7tp50o5tN5TkBuKN+r3OpDVziFHHJ+MOH1gDhkYlX/XvtMgXa8l0nt30yBKdKk34r3czsesh37OYWHHGpLNUHlESafng57KD5OiCEgR7OF5Ghmk7Hj6Uoa7VMWUT8Du+M2wcnUyZEoV6vj1P0Gi2woNph2XA5zJFVZf0tdo4rWvAqxAl/aCTjxPDIP2HSdLxhO4ABDU9s1Cz+C/nQ7kpmRI5tty6fC+V0BhT2CMKOQSp/5Nvv4DdACPNA/mNL/Kwfn4RhMr5ig7H6vhyFlAlEKpI6/4G6sIzFgWPI9NeYTANk54DaRXE04RUf+swUtHICdLvfjHVsmz4RDiNW+3sCtaepM2STRy3yqTtG/B4euP/jeIxamBp33pFyMPXS1eedMyxW8tqgckFOPAA3MHq2Czx60kKakfkDfN1Dp2ILzjgIS9gOsj/R+/Lh2MXNELuiu7ZxGiaxK0iAYW3fQGhieYFWud09maj5O5lLIYLxPWkeWWg83zcY5VdX5Pi/C7czUGBukA9+32QfnesI6ZKLU4bUBmFhhratcDAmZilqYLCn/quAB1kisSaRv370aCKjjZYNHVQmkLciz7o1jMBHfE7vrfGUU4D/JccYzxXH2DrfKvAyt6Hr4KBC4NaSk60BPpEYF3B3JdZ9cYH2+HjvYQ+Ra426MeVXDFxZ8CWDnXCOYy6uw8s7PQfGP1j3x0sYo4H+oOpuVQzq/4mDeuDy2C1rzXzF312mGBElt8Wzz1qJq9kXI5q9Pnrz9AizN/KsZ5PX5Bdo6vdB9rgbWcL1cuotXcSnjszClTZN4/DhKlv9H2YyTYK/0ypIzlEnuJWQdNfO02DSoV6K25ewDjM4a/falzjovExkcXS9bJsIG447TK82R/gxo+1FlU3ZcKzUk7288/AD4vbLToGrBW3axhf0QF+rdglwHg3U95RWSh2F+cTnq9Gq4pd7YuD+BD3BahJjQW+TUD/Qa5iQ+uLOy51hk8DjPxLbUxhZm4hEgX6FzO1gRXVkYDjt9EjlAqOvh4dk++iI5mAb34fLWtgqeXrf0o2Zkf4WJyW/HkmZiwP46a8bZAEZvXASQrOuaa64nXat7qCyEV+bL4hxJWmxIm9a/Rm5tFfgTS32rFi98YNl8xVerl5HZmOALDPXMy7hKNfekBr0YBoZmrCaJTj/DMH5WbmKx71EOuEkOceUc/a25fXCsR5EKdkygYAqnURpkjrtXNiiQOp1jOJQXQtW/p52rCM6rkD0//FALWLgmTv5k7AIL5azx+GeXrtZuO2vZQMuTZrttbq3VmIBUzJdr4G3CHgXXnB6E6YTYuaUsOzmu/9esy8rpibgeA5lHGCYFuV1tX34JdsdJEdpv4Kv8M08t52iU/+AVBEpHXw2DoHU443h3g/3pUIbSMRpJ+H9Wji7mWqaCgFI+L03bwEf0pei714BfxjOFQXvXoTUbkZK6S+OAf2HruW2qvRCRuRBcuxRenG6XeWGWqqd/t8Y+V2ZnFwewbaeqGG9gbjrWTZlCwoCZdDCVGMH94TOg5rj+OsnxrH+k2E7OFxj3J5N2oKz2DJMO2BnWM9prLaNEehBt1pJTyDnUD9zQ+UI+i8n/71V5DTmyBOa42gqEy290W2uFveEysRVvf5KvCzWa7+m/sFPQN/l7iwWa2abvDPH5M8zUT5FB9G9pj+gjjdrEYV6Dy0yXKFFDskbtQY1U5eAIEkqorb0oAKgiRNifca8G5Epr+uF3/E3/EfLg+I3tCHdoRGoBwwd2oUI1U1+tkohys8J4NVayCrWOGNjos/JNCbUKDbyJ7rTiIdzWb5SLmuEEwy7EHNofJCi9AWj8WtGBitZ9SkH+fNjjOyP2FncvV44ID2FpfB/EhO88HTopLN5CY7YavZFN/fMpm78ou33o2SVFDIFROZqtwISlygqrblljP/MI9lbpZOKrsMOrLDRTQLsNFy+W5NWIicLbz8Z6tJZ7NlBtpHBSm9qKPUi9uDPvQQzTfwV+EhVU7669v+6KvnHSnAL9OCgFpajKfDVNuIDbFfjm4MNAL8Dwd1lDfQNftBrXK3m3PovBVdyvxTXLh19cklanMaT25DZlOwdJBbZkCEj0Ot+NaOUqtxP3UZueLT3wHGC6r3Ued4jGECxss81k+TvU2vnopYoM6LoudhoeNWi3AeB83TENBXTNzDicSEVOxHevaWs5SvoKK6FPAS5m+JPYpytLtaGkY7f7ToJ2eJScz84SUxE2aJuqpgf13kZprnnk2W3NL6UehYpTOKoEGJWbHDEViR79Hrg4HK/pJbhhAgQDF1mYjLhpqE1iWkgbSlJl6hQiAWl0zF2G9PSGkCP99vBDBS8kHBh3aTHSL5YupaMAZK+2MnvYKtWz4W3DDaYnVbzNg/4RO/Lj5pIZFx+Et8oIsfykJ82XK6rvXMNBPj42UM62sSS61pqpwdZPjmDL+eh0eLqtuL7zIhNcWZAYDT+PYoE8tb5FQwAuX9ymgsU+zezqiYZslAICzpfswR9VfWL9E0/cYf6NV7WL5Je9kW6sW3fN9L6f8a3MkvpC5oj4KP1GRh6b0po7EY/r36EpfhFQSm1t/Rel9saMDynmsTl5SUkLuRSZeBQ+9algoRQMY0VM2sNe+2K4O8h5HmbuKHOBY+z+JY/3D31WKB3D3k7ALZKHpsrq2hqypQJ53y/RSUC1NkPpzzAkvakQhzga0boHhqG2NhqBPjjvvE/xyrMRJyTUYGyiHbJOTh4IDdvl1GASjs4czPQXjL5J7q9ZZxGOSm6T0Irr3UsGbNQila0wwqz+YkmJzW1Bq2EMYO+JcYB1t5eoyJRg5xLyWmOAOUNtXh6hCvDkZbVBrbk+Oe5LXAokLQX3wwFfTuiLADPxOfKbOS+zXn17lTFzu33apiEo3j6Bd8WKp8uFsSlMETubv2dVhZQle+CHnHuHpjQAuNQhfcYgQlz9+pLS9qxKYi+6q3qQ1ZyVwdW86jGEQjjog4zfzSeC4yHQepv65118uCByc1hfrisGTVSNnyo8boUaSiDkEKr3UUdbNTifQOuIaMme9H2UBMw5fjIf19ug4rFq9DElDYIrSqF8/dT2ZRkKkvixazaoyd06h39qatHWsngEvAQNr/LzdW+S4y3ywIOcxoKdyj8bKYZMssRmHP7j3bTVIRZomzAtBeTxB4hpMGmYdWwvoJ8Cc/1+NqUtUB2LzAtNX1cjfyI9JWe2idpCxTxzSxwyKCW3O5zVkVfS/5cnzEJUmATk5VnNgV8T96FL3COoM7Lpa1PsTWc+rgDwo+a0OQ/DKp6tw8GbMhWveFu4o9y/Z9vY5vvJnustCGkbXcuI3ct9ONdqlUrZOIB7qHw9VqjpGRpkJSqj5/54KBWQkZ62/0VLZJmdH2m5YVHZgs6/jZItnBHFfozmeD1X3/RPTyysRgcbtm8ZCs91x+L1bBNtTvUtsrWSCWlTiJUiMBhKSP7yar/p+NMLrwQamhhu8D72xLHBrm9LZDD3nLBqnhu0zShlMqnnX2AKkT8UzgJZn5yHw+VIy2ABHNpFawY//BzkvRhg1KyFnOKDbb8TJIUCXNqur+4hCZc8N4yBCTcPPKnvIVDCViXgilbmcKhAZiBcnfTu2pbUVUqYJ2YAB9+QKZe7Q2zkQGhgtZnF83wh4MCs1Jq5Y4v/1f3/kUyZM6MfmNJe1FBV1sNhOuxdqEhX7uS05S3aZjmLafVFce98INRq2huPpR7CMvATU+y9g7NMo28WKywRWXi8VvRBU/9M7Mt9pM9DPvlszl47zrcf9YWOKda4oidIgo1H8w/C9KcgvXfPUCV5Wf7BPOSitMHqmo3B4V1Hxlfrzjgem+FuuY9/ldWODuJOQRBTK8VeWlx/KLJyRebRCOzVOD1T/aaEs0cB1Fow0sSFNv61gcJwMPXmHCeXdoebd5/ogLdidHX8UFJOWjIe+PUh5jnXcOVGiyJkEFldbTILRlKDPboZCiDKNvLdZi55itlaq4o85Odmgoo6jxAveYP4P7qNux/41qz+DdmPq/UC+J13G7rtQk57nRbvRDfDjuZ26RQ3bs+Za87nThng6zMMwRQjYwB5SGpfgWKTDS3sCuZHuddao4RvDIuv+MV2oc0lRnYOEif/R+c2f9Tu8xuMRAwbFdeZcnJJg3KJniWStyABugkC2hDyjXyIG6YY0cRldtzzAgS+PDrr68gbaZezXol7efa06Cs75jlmq2dv649U1Q5ChEcX+QemZ7oEfLdHK0skeC2M4avoWCdLUG/qT6pUOvT4etUrpydbPwmDpnJygxfrigsovcV4x+1U+jylajuu/ti8byE6xBkJ4VS+QmsT9CBuHLg59pEeBlveuCRb8JofEPIl2QuXIyooVAMRbqPxusU8NBftaJo5+EXFmbVx2vR55mqgigINaTHhs2I0ljziU0RPnhNH1hPJ16o9B2rhDebfLWU2e78SD5MLfp507xcBEEng87rffNK3tK1UZh2lV1v8eFNnorFhsD534Xt9QPXBIMvDFug874yaJZKKKgT4rnpBlRNl2bVagCJAjmbyREKIvD2UVTbboHWQNucgswmjgyA2Rjcd2qVsSVxVbLOXE5rD8wm1qJHjDWD8C9e52RF8ofCKXlgQl1xqTybZAqKytxPg+/TyXmXd299B3WDqsF99rC8W7CqAclBN+kRZEWJ4LZ5QqpvWOGXi7KgDyGIRL6yN17UulMycWF79z3qkfuyzQUZYSb4avI+gQCVbaWvKbp5PIrKQqSq6sMxANxX2RytsRm/CRv39kFBRWjTv7HAdroddnF091/pUua7tCsLgPOMwZlovJGNjdmZv4e04wsAl7OegiQo3HGj34BDCGaOdsGqF85MQctbAVLew4xlUVSGMhqUEmSKQQZLCWR++yPxJB0JQ9rFDyXb9/Mb0zITnqzNn2/QQZhR9hUbYQg0ZhRdx5whuEBV470IFbqpyGI7ssNSkWCQmbUtIUOSWX51g5j2swP/s03HT75+ZguDc7gJ5Tr9dnigqk6eeIjsNGRB47nzEHY7gee+8WrYi098nleE78JTbjwnjpdlUBrk4S0VGq4qbN7apd5HIfHDfzES8xKprbb09oFhaUV6CTCobJ0LLdV2DRe+YIxhcV//AxM38lDfswRP5wn4nA1gopsWBUqc+WMGGCyIx5MUbxWvhsh2dGKabHm4g5nHOCwBhQT0sngfSHo4I35yrPdaAluGaZkpIaDuwJY8ypgQHKmrWP5WiQWjfzjRjpO8HfpY/VmYzBEoeqv0bnlxv2ajFKkfZl+TSKcF+3o3PenWBmq2eLXZGkmlBlncJhbFMAdU1y9W2if/6rUSQFvfAsM0RomXVnzRP4zFsEmBuSwMB2Q68DXVaCXS+0kQFZ1E96aQ+r03cl/izsxoCmEbd64Tz8wLDfgabcsOBKNu2rGRCTSMp4Ok0gf7Kih9WX9B6K5q+ivbQJML/r0oyt+7ygL4epy3k6B+XGI86Dy+T0HpebVgzkgQ7j/AiZ1Dgn+qwbuyyaXuUMWr3argQjER0kT8zTX8jQpdzioD6zINDC3H+YIAAbV0VvvNi1BqHGjHhAhu5qaovNnxtqSeKJBtSyIKX9c1MBXPIQ5fWzAIo03Rl4fkbjUYYb4XQOfcPI4MwrvXv6aHII26yP/GCPXf+GT9kwC5AUSvG1CXtYwUHZy+M6lcntbr72O03LkScKeKUZJxbchoeNaRZlO2U4R9TOnmmIgrM+zx3h5jbRFr4BybfF7zSqc7qrEfe7yBkWHqCHIJ6K1Kt4dZXwnOu5y1sDw0Uk34ofCETT1dl0/3BQjwPWeywPA1LAa4jom2P7YT9GwVW0iDf0AoRGI9beYlENfUZDH+5QuYV0PBp7VY2F6Wd9eSG9D22RSbd2qRMZ1S/J992O2EKsw3GchsmZVNbFK0HX9PyRZ7S8gpFdt/fOZSa0fENpoT5IMX/A1EaLLOudj/kWb9Np21uYINaDU9ZdMU4dNXnBi2dcCfWXS9BhYsPgZTodZAXFGTa6lfNcu2cDrqSusCB+oxMfO+r4K34csOz2tOKb5Jcj1MAMFDKTS/2wdtxE8WZFM4/R+zLZt/1KPa5KenxGJ0igHyEkUB/t/XraD0PCMtylsrlITzJ7fqLKxaVm/g1E9/FTqqSqNyL/4Z8GoiA+8bFXblSfCjT7k2ntTINBBateoXwCY8RBRS4+TLyudlI2Wsjjn2FI8M1lLoJg9sczwytyV8AxbzNZQ810996QQnTGe53/vIaAPRS1YJeCe+y4Bfm3EZB7XjrN7IQ9h0ajxRrY9gZGvobKVsnEYqN0pA+ZHWn+6bLgLOMBcjIB29IjQrVaFu+qvHNHaE5cGO90uRn/JahW9aTz4nqCBcK3cl0urWFxWIVxL3i6naDs4qeSvG57oalvwycWEDlnYN+/0QFbe+QMPNCkcHFhIhGT+R6fvPxjwEAqAiDQb2DuPEWjpUJ2L23cA4VK6OaOV6maspOFhrYpVRs9Wmdsq1dN3ykzFRwr0KuZ1qFcPVWqstRxQn9ctsimjdQbkICpEdevC+wvMHRLIWJlHNi5dQNWEjrEw++Mc0dtzZW/RNVVjhx5gGgHrTLBdU+n0SzB8Mxfwv2qPvRp4nzXPFH3X64zPv7tIZ3BBCKTg1ezsmEOpgekITJp3AWNg6S8ljYViX5SCosqgt1FaFI94g6tXZhfiVeX+pQbx3WKRsjMVyjBFKqtlteyEzdY3AKxahjtza/9BRVJ2U6XoTdLvPmIF8JtuOpeEFTmXmxhCB5FHFQ90nlpwgV1bXgSS/3VvU2YskcBSblYxgAK50+mETJxQQAMYYUaIf+mYaUgq0vYDWmSX4et+ZRpLhsg+5zvVDuKwlh4AFF74icWH9nHD1d3LsR3TIjzl3wvBYK9pHw8foHFHaO6C3nYi1U46RCyvJEayTfzmyOsC45prsFPUdSid2qCBlKk468y0SXFOUZUQY1ql7k5p0QENgc7IR2gORcJWPhFhmotDfAjj7ACtCdZc8U7Yt8YEufbvV7YML2uzNP4rQ9ebUUo43pcFZ13y34/wMH+ApTOluYfK3a9y8aPJhYBy3F7EKJDE8rju1Ee1KlHYEPuhor7ot2xIo7pG52ypP7rGYgTalISVsJurpBTLWsCcbNZ6TpGqUTXGcd42I5mBuvxcliEYpiEfqjmLNNIG+uqrJr5uxmPItlM1FdcPwsiKUR/Y1eidGUyCGQHiDgCPTU+B44JVe02qexVSRxOpn8t/wq53Mz3iCzowTC/IIWOv+Ow+jBPGEQiLMy+V7oWkt8r2HZUAPlBcGdjVEVU5ako6T5o6SByQnbTop+4UQ+XOLZnVMV4u2++MaGHrbDSMe5FhAv4UlXR7AQSvWNMuE5VESvq3GcVMMTB374RxU0E5AOlBMizFntAeoxsvhVBHlPkn99HTlrspAJ0AG2SFytVm6Wkh8BPe3LJk9bGN4kAafp2eclg+TwXwmVwdhUo4sO8gE6RMYWI+7cplkxuAgr5vYc4KglxP2pxtq+QBOXPHnrZyGvDK7wY51cueEm6bIluyR+xsXGqZgk99UhDL3Uos8HNTzvs53VGk2EwSed43jWkk6iotRvzidQyC0m4V0vQb/m/SzsMSPlLWXqUzwgXD8uDDHKGeek2VRZ9M5hhjbRgc4ak15aTgz2roxJfiPaNTMV2qs6GzzO+9kSz76WfLj43Bp8vw70cKGE6dgkgFwisU0a/gGS/t3sTQxBmJzQc89RSW4xAzVfb9cGOxhIM5ktxXA78B2EN6hViMRcdH5AsFZq2KXSCumU4B7egiCqGmxtFObYhWCDTxmYUQxbK5+LbIzHLXgYCA/XpPPsEv/fzdrtC9AIyI6rvsF3yF/r0U58bw++z7Z+5h55fQ5fe668lnJ1o338WNmGta/cTeRrJnCxRIOLIiUUHutFgCghD6Pk/EBE54avyepfiHq2pi97xEnHG4+Y9230O4ktPbHjvz1NagTPR9Y4kEAi0ulxNs/9U9GDNOul48Gwqq6XfkISo4Uvh44htqagpVVrzj3gSpurNHCp30WcJCf4VI42X19nTVVhFYHhQLEzBufJDC2aVXZqKyzLhvZAztWjlHCSPtnPRka/ko+kRDwxnt+0VtOSDAaiMvEOvAZKJjgU+RFAx7BvOxMBkFa7h5Ww7gHBEKYPydZyqh2TCoZ+DTDRf9z8WLvLLW6eEVgDt+R2Uxq1OGrKPdYeHeZ/t3nKbO3NJivJ9+N8zHWc3z+JVRvh+/zLkkA4gjUKWo8rnzY4azYJXyOhwWZyAWhKlVyxS+v2ZxCLQeBWyeUzmaZXfR7FkrKiLQrrPNPkJk/FlppJxPN/XIX8bEFlQ4K1N5Pn+fJBm6euOhxIgrMUJH0lUOKclV6gPWwNu8gCsXtWNxu81L13LMgaVo2JxV2eTTcQROzaZWHqrHDB7MCdvciSqE1Z2j9EvmvXhSSIrA9FHwHFj7tXZ4PVP7eCLOOGnjqTUX6c63XqYng8s0eJBENvIUaM0mrKFxHp6W+O1r7xqSJsegvLZW5ZWCQg63hzs6DVR1wAI7H015YCOR9TM6B9SZwCGTcmAOFC2GgndfI7jQRjLWXpxUl4mSkYes7C4i+9KMX1A79hjw7dynp7/WflXWZp+eLZNYARE2FFvbCGIkHJcrsk1XQT1U2B4smpJo21ulE3kEmjuBD3lqwReQ1xRcWJI3IWB+BTeD7g4Y6yi83D/2DpNBAkD9yAsMuUgjjUxRxPR0keS3G6m0msvvNbByNsBBMTmbvR/wtR3Os7F68WAlVydGvhfJPIc83nIkOdhUvLV6usaT3DkOhJsAc9R3YRipryTpkbKx7gBQuv9WaJ2Vlpl/9Iy2ohxqky4SB3iH+NczJrBnDch34/lo7RPGBZ/xcNdRrszYdFOgOl9ivkxu72nCJj9VJNA4IXI6lPOmUoAmBVZExbQR8PVh5CP83N/Q3HfvlojKWjN71P4TT0IWkk5OiDsepxPiUX4F8NMQMjw5ZoHivPETRJQqzr7skvtqIzC5OYpKn/JUdFSEMHLNoBK+zIupR8WgHVnOI8Ups846PEo9J0soLiJGXsWWk7u/lI7b7TjT5ucUp/meCKOBwHmUTNZqDQhdESl0GiX9bm5GYZZi7mYLhJK5wr2GtjgOTcm59oQhamekNdWZQRJ51T8V8XNfLqH4xTyKVgEL4+6/vcWC0SW8fFoO+WqBZn7tV7NUD0N91CzIBec+rZSFzyQjatrM1gEiy1ohKg7TpQvkn4PiE1CySqijZ5ZBm9wqjMOUFWKSB4lDoUCVA/FXUmnIuoY8p3nqyJINnM0Y/S6YrAH/wooPpBSXzqDmmV3J0XXT47Qr3JKHEiXbbhRN4QLQJIvBm1/rFSQMJtKIkw/OydKV+6vkm5JQ5Yqds9C2PtcGkDA/gnu4xwZ3llhDlQhqeSTZ494atyjDxPW2ra2kCCxPkUjyGkkWckTIpBdIgb6dPXKDTuMH8YbK5mQcB2j64I0qAU/nEDzV7hf8uTyHzoKGZtXpkP6AZzV6Wf99ltdXtCHN/DXTEyYFlRlRpfkCb0dTSKc9OWYQE5SwPbNL26ijgLAvsFiOtkMC9Vf+rmSpM/ZP75pED4x+eRd4sWZRPKYjQrlnhQF6dJkaoirTWKJ3ulZ/yeahYdOSV4SprlNoedFrQL44EsWRy2Egu3KenOTmcfzxVk5oRxORUHCFWgP3/DBkaWZfr6iTlQ1o3X0BUpnasK3DtDZFfnTQfN0PGVTXErWj1g96AqxfdJyTboJ7pFst2eBKkVeCmQ6mJCkSLYEF1AheUuEl5FJCpcIOtOa6GbOqyKLOx0BlP7OveAxdLHO9W4Jk5RCjRt34WLJJP5HMXFcxLqwv0TIaDr2MVRcmVQB347sufRwq7wK+5N3EpINGPLg/9RRBbvymUTEleSqW/91XFe3Qkc8j006cL79xvk99KNPx1Iav7Lxnq8SiPPmUFbmn8BbvrluukIhfYBcyYR2bquYhfzTFeRY3AmOSeSo8Ph9Y7qiKxo8rrlt9OsjGE2VO0b0nSjthdZu0ZgRc6k4Io+i7FXY4Vq/XbzZP85lXEOmf/iJeBehD6u287r6PfPbCqUwPvMJGFq7VqnkO0V6dD0lNfKeUhck27TEtD/9Ad4Bi1jXG2FbQndjOf/VGNNwZKD9XWnOsZ42gOw8bFgEHuuD/Uyh3eWRl7/ImRYXPYhTxGYnCDjlCYCo+q+B9I+iQfcCi/Xq0wSg8OirFEzt7MDUcrIDio9WJIjXe7ZIZ3okViSI2WlJ3Nyrmag7bmpuBW352662/0MS63wfPpmZsi/aW7HVnKk4F08wi4AL9uF29CgHPTGsH+KwGZbgR/D3PkhVg2MvElVjZA59XIIDnsBhQZUTTgC/scCQkeTz+gFiRVKh0IrgZXkvBycmQC50k3nK+Lwc6zTykAQgOX1h5ru1TJiR/hOsHIWEXc+ykX0HBp/QuBICx2lPjUvFgm2Yjs9DW21do+RL20lYUs+3XJFDyu3Neyk47kZkRtiSpHP3xMuzpZMF6jfHT/4sKmn+1V2dSnipcnw//oq+IwTXj4e9SNBx0SiBmv2Si/56fzMltNyQIi+zZKAjsUa7hMYG76bVl/acEiMpUytNp/K/fesTp56kYlKaLky0a4Yn2V2WhO31iueCqOkbqq4uoVMChDmwElz276zFtNOT1o5Ua9SVAlj35I53DwEpJLvRZjyajnqpoMTylCAw8nRClosQLt9TRRvItBndurHwWPpPDZg9l5e5y5t0lzEyPxzurppLGSyV00Bdaf7nJHn4L3x01ATSvzu49Wr3hbyv+EtpSlNPU2YmP3L4FoiiX0zxundbSytu0b424Ge57NCTv0iC2tSlQvrq6WiGP0QKlZDxRgAAV17ntzV4qk3XWeCw/e2Q21kUhjKqkgL3pzo7UjLzgLiTrKH0t5Svo/GzSKHn3zz2Z3Iykj/sduFhJmdTCXZjUoiBglNsKgb7oubToLhmoCo6YFivfCUsEVgJ4cG1tqdgJYyA0oRJopxRkKnPNt6sWC4tsjQBIgRusKzUve3rNB+0Q7j9EQhEJXX7bRhGNtu3vAU2mrTL9c/iu2r6WCe/hy7B1c0PgqAvFEaN32GgnW1KwaiksNND+LV/Rpwrwg4LzTViJt7pkUO8qsVXH+P/hvjMICi0VIvbmYmrE0WUXehpqQ9+/0A+nfzs+KIrylIAhHB0jdFp1pvtpFkEWWHAYsCaJ5JbyyJXU+oFaQVASfiiC0c7wR3IFnxQrOjoloYVNQltGqIyHBm850seGk0ec3KrTqOsrAlwYis9tl5jf9TQO4se5ahhQm/z7IGwFInwLoM9v/zAl3xHorp8Tk4jL6PDCjvMcyH3zxruLVKrHrEl8RVBWsST6sj5rDtYmLtxNjrgYe9jPa6R+Lhp14w46rvIQ7r51KkHQ1ZVWsZuxRbh4+kpaMhrdUyNsewlPwV1AAA" width="512" height="512" alt="Símbolo oficial MS de Marcelo Santos — o S laranja escondido dentro do M" />
       <span>Marcelo Santos<small>Backend .NET e Python · APIs · AWS</small></span>
     </div>
-    <div class="navlinks">
-      <a href="#sobre">Sobre</a>
-      <a href="#cases">Cases</a>
-      <a href="#experiencia">Experiência</a>
-      <a href="#stack">Stack</a>
-      <a href="#certificacoes">Certificações</a>
-      <a href="#contato">Contato</a>
+    <div class="nav-right">
+      <div class="navlinks">
+        <a href="#sobre">Sobre</a>
+        <a href="#cases">Cases</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#stack">Stack</a>
+        <a href="#certificacoes">Certificações</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true" aria-label="Português" lang="pt-BR">PT</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" aria-label="English" lang="en">EN</button>
+      </div>
     </div>
   </nav>
 
@@ -682,59 +698,366 @@
 </div>
 
 <script>
+  /* ---------- Idioma: português (primário) ⇄ inglês ---------- */
+  var currentLang = "pt";
+  var EN = {
+  "Marcelo Santos — Backend .NET e Python | APIs AWS para Sistemas Financeiros": "Marcelo Santos — Backend .NET and Python | AWS APIs for Financial Systems",
+  "Backend .NET e Python · APIs · AWS": "Backend .NET and Python · APIs · AWS",
+  "Sobre": "About",
+  "Cases": "Case studies",
+  "Experiência": "Experience",
+  "Certificações": "Certifications",
+  "Contato": "Contact",
+  "Backend .NET e Python": "Backend .NET and Python",
+  "para": "for",
+  "sistemas financeiros que não podem errar": "financial systems that cannot afford to fail",
+  ": APIs sobre": ": APIs on",
+  "produtos de investimento": "investment products",
+  "— atualmente no": "— currently at",
+  ", integrando a nuvem a": ", integrating the cloud with",
+  "sistemas legados": "legacy systems",
+  ", com monitoramento e automação.": ", with monitoring and automation.",
+  "Ver cases": "View case studies",
+  "Baixar perfil em PDF ↓": "Download profile as PDF ↓",
+  "9+ anos": "9+ years",
+  "em TI, desde 2017": "in IT, since 2017",
+  "certificações AWS": "AWS certifications",
+  "desde 2020": "since 2020",
+  "no Itaú Unibanco": "at Itaú Unibanco",
+  "Pleno": "Mid-level",
+  "engenharia de TI desde abr/2024": "IT engineering since Apr 2024",
+  "\"nome\"": "\"name\"",
+  "\"cargo\"": "\"role\"",
+  "\"mercado financeiro · produtos de investimento\"": "\"financial markets · investment products\"",
+  "\"integracao\"": "\"integration\"",
+  "\"cloud ⇄ sistemas legados\"": "\"cloud ⇄ legacy systems\"",
+  "\"dados_e_mensageria\"": "\"data_and_messaging\"",
+  "\"observabilidade\"": "\"observability\"",
+  "\"ia\"": "\"ai\"",
+  "\"Devin Cloud · desenvolvimento assistido por IA\"": "\"Devin Cloud · AI-assisted development\"",
+  "\"certificacoes_aws\"": "\"aws_certifications\"",
+  "\"experiencia_ti_anos\"": "\"years_in_it\"",
+  "\"9+ (desde 2017)\"": "\"9+ (since 2017)\"",
+  "\"base\"": "\"based_in\"",
+  "\"São Paulo, Brasil\"": "\"São Paulo, Brazil\"",
+  "// backend .net e python": "// backend .net and python",
+  "Sobre — backend .NET e Python": "About — backend .NET and Python",
+  "Em TI desde": "In IT since",
+  "de trajetória, da infraestrutura à engenharia de plataformas. Foco em": "of experience, from infrastructure to platform engineering. Focused on",
+  "APIs backend": "backend APIs",
+  "escaláveis em": "that scale, built with",
+  "sobre": "on",
+  ", integrando plataformas modernas a sistemas legados. Perfil analítico, técnico e colaborativo, com o trabalho sempre alinhado ao negócio — hoje, produtos de investimento no mercado financeiro.": ", integrating modern platforms with legacy systems. An analytical, technical and collaborative profile, with work always aligned to the business — today, investment products in the financial markets.",
+  "APIs .NET e Python": ".NET and Python APIs",
+  "Serviços e microsserviços em C# (.NET Core) e Python para produtos de investimento, com Clean Architecture, SOLID e estratégias de testes.": "Services and microservices in C# (.NET Core) and Python for investment products, with Clean Architecture, SOLID and testing strategies.",
+  "Cloud AWS para backend": "AWS cloud for backend",
+  "Serviços rodando em ECS e Lambda atrás do API Gateway, com DynamoDB e S3 na persistência — tudo provisionado com Terraform e CloudFormation e entregue via CI/CD.": "Services running on ECS and Lambda behind API Gateway, with DynamoDB and S3 for persistence — all provisioned with Terraform and CloudFormation and delivered through CI/CD.",
+  "Cloud ⇄ legado": "Cloud ⇄ legacy",
+  "Evolução de plataformas em ambiente híbrido: nuvem pública e privada integradas a sistemas legados, com monitoramento e automação.": "Evolving platforms in a hybrid environment: public and private cloud integrated with legacy systems, with monitoring and automation.",
+  "Anatomia de um backend financeiro em AWS": "Anatomy of a financial backend on AWS",
+  "O caminho típico de uma requisição em um backend financeiro: dos canais digitais à borda na AWS, aos serviços .NET e Python, à persistência e aos sistemas legados. Toque em cada camada.": "The typical path of a request in a financial backend: from digital channels to the AWS edge, to the .NET and Python services, to persistence and legacy systems. Tap each layer.",
+  "// clique numa camada para inspecionar": "// click a layer to inspect it",
+  "Cases práticos de APIs .NET, Python e AWS": "Practical case studies: .NET, Python and AWS APIs",
+  "Prova de trabalho, não lista de tecnologia: cases pessoais sobre o meu domínio real,": "Proof of work, not a list of technologies: personal case studies from my real domain,",
+  "simulados, com dados fictícios e sem relação com sistemas reais do empregador": "simulated, with fictional data and no connection to the employer's real systems",
+  ", cada um no formato": ", each in the format",
+  "problema → decisão → prova": "problem → decision → proof",
+  ". Um case só entra como concluído quando houver": ". A case study only counts as complete when there is",
+  "código rodando": "running code",
+  "— repositório, demo e decisões publicadas. Até lá, ele fica rotulado como está:": "— repository, demo and decisions published. Until then, it stays labeled as it is:",
+  "em construção": "in progress",
+  "Em construção": "In progress",
+  "API de fundos de investimento simulada": "Simulated investment fund API",
+  "Problema": "Problem",
+  "Decisão": "Decision",
+  "Prova": "Proof",
+  "Mostrar o domínio em que trabalho todos os dias — aportes, resgates e cálculo de cota — de forma simulada, com dados fictícios e sem relação com sistemas reais do empregador.": "Show the domain I work in every day — contributions, redemptions and share-price (quota) calculation — in simulated form, with fictional data and no connection to the employer's real systems.",
+  "Reconstruir do zero com dados fictícios: Clean Architecture, idempotência e outbox, testes automatizados e CI no GitHub Actions, deploy em ECS atrás de API Gateway com Terraform.": "Rebuild it from scratch with fictional data: Clean Architecture, idempotency and outbox, automated tests and CI on GitHub Actions, deployed on ECS behind API Gateway with Terraform.",
+  "Repositório, demo, diagrama e trade-offs documentados quando publicar. Hoje: em construção, sem métrica inventada.": "Repository, demo, diagram and trade-offs documented when published. Today: in progress, with no invented metrics.",
+  "Planejado": "Planned",
+  "Cloud ⇄ legado: API moderna, legado simulado": "Cloud ⇄ legacy: modern API, simulated legacy system",
+  "Integrar o moderno ao legado é parte central da minha trajetória no mercado financeiro — e quase nenhum portfólio backend mostra como isso se faz.": "Integrating the modern with the legacy is central to my path in the financial markets — and almost no backend portfolio shows how it is done.",
+  "API atual conversando com um legado simulado: arquivos posicionais e filas entre os dois mundos, retry, DLQ e reconciliação de divergências.": "A current API talking to a simulated legacy system: fixed-width files and queues between the two worlds, retry, DLQ and reconciliation of discrepancies.",
+  "Contrato de integração versionado e testado, com o fluxo de reconciliação demonstrável. Hoje: planejado.": "A versioned, tested integration contract, with a demonstrable reconciliation flow. Today: planned.",
+  "filas": "queues",
+  "integração": "integration",
+  "Lab de observabilidade em AWS": "Observability lab on AWS",
+  "Backend é invisível: quem avalia não vê o sistema rodando, só a lista de tecnologias.": "Backend is invisible: whoever evaluates it does not see the system running, only the list of technologies.",
+  "Instrumentar um serviço pequeno de ponta a ponta — métricas, logs estruturados e traces — com alertas e dashboard sobre ele.": "Instrument a small service end to end — metrics, structured logs and traces — with alerts and a dashboard on top of it.",
+  "Um incidente simulado, diagnosticado só pela telemetria. Hoje: planejado.": "A simulated incident, diagnosed from telemetry alone. Today: planned.",
+  "Experiência em backend e mercado financeiro": "Experience in backend and financial markets",
+  "Em TI desde 2017: do suporte e infraestrutura no MASP à engenharia de software no mercado financeiro. Descrições em alto nível, sem dados internos dos empregadores — o foco é o que cada etapa construiu.": "In IT since 2017: from support and infrastructure at MASP to software engineering in the financial markets. High-level descriptions, with no internal employer data — the focus is what each stage built.",
+  "abr/2024 — atual": "Apr 2024 — present",
+  "Analista de Engenharia de TI Pleno": "Mid-Level IT Engineering Analyst",
+  "· Itaú Unibanco — mercado financeiro": "· Itaú Unibanco — financial markets",
+  "Evolução de": "Building and evolving",
+  "APIs de produtos de investimento": "investment product APIs",
+  ": serviços em C# (.NET Core) e Python no ECS e em Lambda, atrás do API Gateway.": ": services in C# (.NET Core) and Python on ECS and Lambda, behind API Gateway.",
+  "Persistência com": "Persistence with",
+  ", conectando a nuvem a": ", connecting the cloud to",
+  "de grande porte.": "at scale.",
+  "Infraestrutura repetível com": "Repeatable infrastructure with",
+  "e entrega via CI/CD no GitHub Actions.": "and delivery through CI/CD on GitHub Actions.",
+  "Monitoramento e automação em ambiente híbrido, planejamento técnico e alinhamento direto com o negócio, em Scrum — Glue e Firehose como apoio de dados quando o produto pede.": "Monitoring and automation in a hybrid environment, technical planning and direct alignment with the business, in Scrum — Glue and Firehose as data support when the product calls for it.",
+  "nov/2021 — mar/2024": "Nov 2021 — Mar 2024",
+  "Analista de Engenharia de TI Júnior": "Junior IT Engineering Analyst",
+  "Construção e evolução de": "Building and evolving",
+  "microsserviços .NET Core": ".NET Core microservices",
+  "em cloud pública e privada, com S3 e DynamoDB na persistência.": "across public and private cloud, with S3 and DynamoDB for persistence.",
+  "Pipelines de": "Delivery pipelines with",
+  "com CodePipeline e GitLab e automações em Shell Script e AWS CLI.": "through CodePipeline and GitLab, plus automation in Shell Script and the AWS CLI.",
+  "Infraestrutura descrita em CloudFormation — a etapa em que entrega contínua e nuvem viraram rotina.": "Infrastructure described in CloudFormation — the stage where continuous delivery and cloud became routine.",
+  "dez/2020 — nov/2021": "Dec 2020 — Nov 2021",
+  "Estagiário de TI": "IT Intern",
+  "Automação de rotinas operacionais": "Automation of operational routines",
+  "do mercado financeiro, dentro de iniciativas de transformação digital.": "in the financial markets, within digital transformation initiatives.",
+  ".NET Core no back-end, SQL Server nos dados e Angular na interface, trabalhando em Scrum.": ".NET Core on the back end, SQL Server for data and Angular on the interface, working in Scrum.",
+  "Foi aqui que o backend virou o centro da trajetória.": "This is where backend became the center of my path.",
+  "out/2018 — jul/2020": "Oct 2018 — Jul 2020",
+  "· MASP — Museu de Arte de São Paulo": "· MASP — Museu de Arte de São Paulo (São Paulo Museum of Art)",
+  "Administração dos servidores e sistemas que mantinham o museu operando, em": "Administration of the servers and systems that kept the museum running, on",
+  "Azure e on-premises": "Azure and on-premises",
+  "Linux/Unix e Windows e monitoramento; bancos MySQL, SQL Server e Postgres e o ERP Protheus (TOTVS).": "Linux/Unix and Windows and monitoring; MySQL, SQL Server and Postgres databases and the Protheus ERP (TOTVS).",
+  "A base de infraestrutura que hoje sustenta as decisões de backend e cloud.": "The infrastructure foundation that today supports backend and cloud decisions.",
+  "out/2017 — dez/2019": "Oct 2017 — Dec 2019",
+  "Suporte a usuários e redes, equipamentos, backups e segurança de dados.": "Support for users and networks, equipment, backups and data security.",
+  "A base operacional que depois sustentou o trabalho com infraestrutura e cloud.": "The operational foundation that later supported the work with infrastructure and cloud.",
+  "Stack backend: .NET, Python, APIs e AWS": "Backend stack: .NET, Python, APIs and AWS",
+  "Todas as tecnologias da trajetória, separadas por camada:": "Every technology from the journey, separated by layer:",
+  ".NET, Python, APIs e AWS": ".NET, Python, APIs and AWS",
+  "no centro, com": "at the core, with",
+  "mensageria, cache, observabilidade, servidores e IA": "messaging, cache, observability, servers and AI",
+  "sustentando o serviço em produção. O restante é apoio e a base que mantém a operação de pé.": "supporting the service in production. The rest is support and the foundation that keeps operations standing.",
+  "// linguagens e frameworks": "// languages and frameworks",
+  "Core do serviço": "Service core",
+  "APIs REST": "REST APIs",
+  "Microsserviços": "Microservices",
+  "Integração com sistemas legados": "Legacy system integration",
+  "// aws · compute e apis": "// aws · compute and apis",
+  "Onde o serviço roda": "Where the service runs",
+  "// mensageria e dados": "// messaging and data",
+  "Eventos, cache e persistência": "Events, cache and persistence",
+  "// cloud, iac e devops": "// cloud, iac and devops",
+  "Infra como código e entrega": "Infrastructure as code and delivery",
+  "// observabilidade e testes": "// observability and testing",
+  "Enxergar o serviço rodando": "Seeing the service run",
+  "Monitoramento": "Monitoring",
+  "Métricas, logs e traces": "Metrics, logs and traces",
+  "Estratégias de testes": "Testing strategies",
+  "// arquitetura e práticas": "// architecture and practices",
+  "Como o sistema se sustenta": "How the system holds up",
+  "Arquitetura Hexagonal": "Hexagonal Architecture",
+  "// servidores e operação": "// servers and operations",
+  "A base que sustenta tudo": "The foundation under everything",
+  "Administração de servidores": "Server administration",
+  "Automação": "Automation",
+  "Redes": "Networks",
+  "Segurança de dados": "Data security",
+  "// ia e produtividade": "// ai and productivity",
+  "Desenvolvimento assistido por IA": "AI-assisted development",
+  "Agentes de IA": "AI agents",
+  "IA generativa aplicada ao desenvolvimento": "Generative AI applied to development",
+  "Automação com IA": "Automation with AI",
+  "Certificações AWS e formação": "AWS certifications and education",
+  "Três certificações AWS no perfil — arquitetura, desenvolvimento e fundamentos — dentro de um total de": "Three AWS certifications on the profile — architecture, development and fundamentals — within a total of",
+  "24 certificados": "24 certificates",
+  "Desenho de arquiteturas escaláveis, seguras e eficientes em custo na AWS.": "Designing scalable, secure and cost-efficient architectures on AWS.",
+  "Desenvolvimento e manutenção de aplicações sobre os serviços da AWS.": "Developing and maintaining applications on AWS services.",
+  "Fundamentos de cloud, serviços, segurança e modelo de responsabilidade da AWS.": "Cloud fundamentals, services, security and the AWS shared responsibility model.",
+  "Também no perfil": "Also on the profile",
+  "Arquitetura de Soluções Foundation / Trained": "Solutions Architecture Foundation / Trained",
+  "Engenharia do Caos Trained": "Chaos Engineering Trained",
+  "Histórico completo de credenciais e formação no": "Full history of credentials and education on the",
+  "perfil do LinkedIn ↗": "LinkedIn profile ↗",
+  "Formação": "Education",
+  "Pós-graduação em Cloud Computing": "Postgraduate degree in Cloud Computing",
+  "Instituto de Gestão e Tecnologia da Informação (IGTI), com bootcamps profissionais de Azure e AWS.": "Instituto de Gestão e Tecnologia da Informação (IGTI), with professional Azure and AWS bootcamps.",
+  "Sistemas de Informação": "Information Systems",
+  "Formação complementar": "Additional education",
+  "Bootcamps profissionais de Azure e AWS": "Professional Azure and AWS bootcamps",
+  "Formação prática em cloud ao lado da pós-graduação, com foco em arquitetura e operação de serviços.": "Hands-on cloud training alongside the postgraduate degree, focused on service architecture and operations.",
+  "24 certificados no perfil": "24 certificates on the profile",
+  "Trilhas de arquitetura de soluções, engenharia do caos, DevOps, Scrum e dados, além das três certificações AWS.": "Tracks in solutions architecture, chaos engineering, DevOps, Scrum and data, in addition to the three AWS certifications.",
+  "Como eu trabalho": "How I work",
+  "Quatro princípios que aparecem em qualquer sistema que eu construo — no trabalho ou nos cases pessoais.": "Four principles that show up in every system I build — at work or in personal case studies.",
+  "Confiabilidade é funcionalidade": "Reliability is a feature",
+  "Em sistema financeiro, errar custa dinheiro e confiança. Idempotência, reconciliação e testes não são enfeite: são o produto.": "In financial systems, mistakes cost money and trust. Idempotency, reconciliation and tests are not decoration: they are the product.",
+  "Legado se evolui sem parar a operação": "Legacy systems evolve without stopping operations",
+  "Modernizar não é reescrever tudo: é fazer a nuvem conversar com sistemas legados enquanto a operação continua, um passo verificável de cada vez.": "Modernizing is not rewriting everything: it is making the cloud talk to legacy systems while operations continue, one verifiable step at a time.",
+  "Observabilidade desde o desenho": "Observability from the design stage",
+  "Serviço que só avisa por reclamação já falhou duas vezes. Monitoramento e automação entram no desenho, não depois do primeiro incidente.": "A service that only warns through complaints has already failed twice. Monitoring and automation go into the design, not after the first incident.",
+  "Decisão com trade-off explícito": "Decisions with explicit trade-offs",
+  "Clean Architecture, SOLID e 12 Factors como ferramentas, não dogma: cada escolha com o custo declarado e a alternativa descartada registrada.": "Clean Architecture, SOLID and 12 Factors as tools, not dogma: every choice with its cost declared and the discarded alternative recorded.",
+  "Quem trabalhou comigo": "Who has worked with me",
+  "// recomendação no LinkedIn": "// LinkedIn recommendation",
+  "Aprendizado rápido e autodidata: evoluiu de projetos com IoT para servidores, infraestrutura e cloud, com trabalho em equipe e persistência como marcas do caminho.": "A fast, self-taught learner: grew from IoT projects to servers, infrastructure and cloud, with teamwork and persistence as hallmarks of the journey.",
+  "· Tech Lead, trabalhou com Marcelo": "· Tech Lead, worked with Marcelo",
+  "Vamos conectar?": "Let's connect",
+  "O LinkedIn é o canal direto para falar de backend .NET e Python, APIs em AWS e integração com legado — ou para acompanhar os cases conforme forem saindo do papel. Para agilizar a conversa, conte em uma frase:": "LinkedIn is the direct channel to talk about .NET and Python backend, AWS APIs and legacy integration — or to follow the case studies as they come off the drawing board. To speed up the conversation, say in one sentence:",
+  "qual é o contexto (empresa, projeto ou estudo);": "what the context is (company, project or study);",
+  "qual é o problema ou a oportunidade;": "what the problem or opportunity is;",
+  "qual é o prazo, se houver um.": "what the timeline is, if there is one.",
+  "Abrir LinkedIn ↗": "Open LinkedIn ↗",
+  "Copiar link do perfil": "Copy profile link",
+  "3x AWS Certified · São Paulo, Brasil": "3x AWS Certified · São Paulo, Brazil",
+  "Navegação": "Navigation",
+  "Cases práticos": "Practical case studies",
+  "Stack backend": "Backend stack",
+  "Certificações AWS": "AWS certifications",
+  "Política editorial": "Editorial policy",
+  "Conteúdo autoral de Marcelo Santos, escrito para mostrar como trabalho — não para inflar o perfil.": "Original content by Marcelo Santos, written to show how I work — not to inflate the profile.",
+  "Número e resultado só aparecem quando forem verificáveis.": "Numbers and results only appear when they are verifiable.",
+  "Cases simulados:": "Simulated case studies:",
+  "os projetos pessoais são reconstruídos com": "personal projects are rebuilt with",
+  "dados fictícios": "fictional data",
+  ", sem relação com sistemas reais do empregador. Um case só ganha página própria quando tiver código e resultado verificáveis.": ", with no connection to the employer's real systems. A case study only gets its own page when it has verifiable code and results.",
+  "A experiência profissional é descrita em alto nível, sem dados internos de empregadores.": "Professional experience is described at a high level, with no internal employer data.",
+  "© 2026 Marcelo Santos · Site criado em 2026": "© 2026 Marcelo Santos · Site created in 2026",
+  "perfil atualizado · dez/2026": "profile updated · Dec 2026",
+  ".NET e Python": ".NET and Python",
+  "DynamoDB e S3": "DynamoDB and S3",
+  "Terraform e CloudFormation": "Terraform and CloudFormation",
+  "cloud AWS": "AWS cloud",
+  "Navegação principal": "Main navigation",
+  "Símbolo oficial MS de Marcelo Santos — o S laranja escondido dentro do M": "Official MS symbol of Marcelo Santos — the orange S hidden inside the M",
+  "Resumo do perfil em formato de resposta de API": "Profile summary in API response format",
+  "Assinatura de código de Marcelo Santos: o M formado pelas tags <M/>, cortado pela barra laranja": "Marcelo Santos code signature: the M formed by the <M/> tags, cut by the orange slash",
+  "Navegação do rodapé": "Footer navigation"
+};
+
   var layers = [
-    { glyph: "→", name: "Cliente", sub: "canais digitais", tag: "request",
-      title: "Quem chama",
-      text: "A requisição nasce nos canais digitais e nas aplicações cliente que consomem o serviço. O contrato da API precisa ser previsível: quem consome não deveria adivinhar como o serviço se comporta." },
-    { glyph: "⇄", name: "API Gateway", sub: "borda AWS", tag: "gateway",
-      title: "A porta de entrada na AWS",
-      text: "API Gateway concentra a borda dos serviços: roteamento, autenticação e limites antes de a chamada chegar ao código. Entrada validada aqui protege todo o resto do serviço." },
-    { glyph: "⚙", name: "Serviços", sub: ".NET Core · Python", tag: "core",
-      title: "Onde a regra de negócio vive",
-      text: "APIs em C# (.NET Core) e Python rodando em containers no ECS e funções Lambda. É a camada que traduz o produto de investimento em código, com Clean Architecture e testes." },
-    { glyph: "▦", name: "Dados", sub: "DynamoDB · S3 · Redis", tag: "data",
-      title: "Persistência dos serviços",
-      text: "DynamoDB para acesso rápido, S3 para objetos e arquivos e Redis como cache, com bancos relacionais como SQL Server e PostgreSQL onde o modelo pede e mensageria com Kafka desacoplando os serviços. Quando há ingestão ou ETL no caminho, Glue e Firehose entram como apoio — a camada existe para servir às APIs, não o contrário." },
-    { glyph: "⌘", name: "Legado", sub: "sistemas legados", tag: "legacy",
-      title: "A integração com o legado",
-      text: "Parte crítica do trabalho: fazer a plataforma moderna conversar com sistemas legados de grande porte, evoluindo os dois lados sem interromper a operação — com IaC, CI/CD e monitoramento no caminho." }
+    { glyph: "→", tag: "request",
+      pt: { name: "Cliente", sub: "canais digitais", title: "Quem chama",
+        text: "A requisição nasce nos canais digitais e nas aplicações cliente que consomem o serviço. O contrato da API precisa ser previsível: quem consome não deveria adivinhar como o serviço se comporta." },
+      en: { name: "Client", sub: "digital channels", title: "Who is calling",
+        text: "The request starts in the digital channels and client applications that consume the service. The API contract has to be predictable: consumers should not have to guess how the service behaves." } },
+    { glyph: "⇄", tag: "gateway",
+      pt: { name: "API Gateway", sub: "borda AWS", title: "A porta de entrada na AWS",
+        text: "API Gateway concentra a borda dos serviços: roteamento, autenticação e limites antes de a chamada chegar ao código. Entrada validada aqui protege todo o resto do serviço." },
+      en: { name: "API Gateway", sub: "AWS edge", title: "The front door on AWS",
+        text: "API Gateway concentrates the edge of the services: routing, authentication and limits before the call reaches the code. Validating input here protects everything behind it." } },
+    { glyph: "⚙", tag: "core",
+      pt: { name: "Serviços", sub: ".NET Core · Python", title: "Onde a regra de negócio vive",
+        text: "APIs em C# (.NET Core) e Python rodando em containers no ECS e funções Lambda. É a camada que traduz o produto de investimento em código, com Clean Architecture e testes." },
+      en: { name: "Services", sub: ".NET Core · Python", title: "Where the business rules live",
+        text: "APIs in C# (.NET Core) and Python running in containers on ECS and Lambda functions. This is the layer that turns the investment product into code, with Clean Architecture and tests." } },
+    { glyph: "▦", tag: "data",
+      pt: { name: "Dados", sub: "DynamoDB · S3 · Redis", title: "Persistência dos serviços",
+        text: "DynamoDB para acesso rápido, S3 para objetos e arquivos e Redis como cache, com bancos relacionais como SQL Server e PostgreSQL onde o modelo pede e mensageria com Kafka desacoplando os serviços. Quando há ingestão ou ETL no caminho, Glue e Firehose entram como apoio — a camada existe para servir às APIs, não o contrário." },
+      en: { name: "Data", sub: "DynamoDB · S3 · Redis", title: "Service persistence",
+        text: "DynamoDB for fast access, S3 for objects and files and Redis as cache, with relational databases such as SQL Server and PostgreSQL where the model calls for them and Kafka messaging decoupling the services. When ingestion or ETL is in the path, Glue and Firehose come in as support — the layer exists to serve the APIs, not the other way around." } },
+    { glyph: "⌘", tag: "legacy",
+      pt: { name: "Legado", sub: "sistemas legados", title: "A integração com o legado",
+        text: "Parte crítica do trabalho: fazer a plataforma moderna conversar com sistemas legados de grande porte, evoluindo os dois lados sem interromper a operação — com IaC, CI/CD e monitoramento no caminho." },
+      en: { name: "Legacy", sub: "legacy systems", title: "Integration with the legacy",
+        text: "A critical part of the work: making the modern platform talk to large-scale legacy systems, evolving both sides without interrupting operations — with IaC, CI/CD and monitoring along the way." } }
   ];
 
   var flow = document.getElementById("flow");
   var detail = document.getElementById("archDetail");
   var buttons = [];
+  var selectedLayer = 2;
 
-  function select(i) {
-    buttons.forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
-    var l = layers[i];
-    detail.innerHTML = "<h3><span class='mono'>// " + l.tag + "</span>" + l.title + "</h3><p>" + l.text + "</p>";
+  function renderFlow() {
+    flow.innerHTML = "";
+    buttons = [];
+    layers.forEach(function (l, i) {
+      if (i > 0) {
+        var arrow = document.createElement("span");
+        arrow.className = "arrow";
+        arrow.textContent = "→";
+        arrow.setAttribute("aria-hidden", "true");
+        flow.appendChild(arrow);
+      }
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "node";
+      b.setAttribute("aria-pressed", i === selectedLayer ? "true" : "false");
+      b.innerHTML = "<span class='n-glyph'>" + l.glyph + "</span><b>" + l[currentLang].name + "</b><span>" + l[currentLang].sub + "</span>";
+      b.addEventListener("click", function () { select(i); });
+      flow.appendChild(b);
+      buttons.push(b);
+    });
   }
 
-  layers.forEach(function (l, i) {
-    if (i > 0) {
-      var arrow = document.createElement("span");
-      arrow.className = "arrow";
-      arrow.textContent = "→";
-      arrow.setAttribute("aria-hidden", "true");
-      flow.appendChild(arrow);
-    }
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "node";
-    b.setAttribute("aria-pressed", "false");
-    b.innerHTML = "<span class='n-glyph'>" + l.glyph + "</span><b>" + l.name + "</b><span>" + l.sub + "</span>";
-    b.addEventListener("click", function () { select(i); });
-    flow.appendChild(b);
-    buttons.push(b);
+  function select(i) {
+    selectedLayer = i;
+    buttons.forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+    var l = layers[i][currentLang];
+    detail.innerHTML = "<h3><span class='mono'>// " + layers[i].tag + "</span>" + l.title + "</h3><p>" + l.text + "</p>";
+  }
+
+  /* Guarda o texto original (português) de cada nó para alternar sem perder nada. */
+  var textNodes = [];
+  (function collect() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var el = node.parentElement;
+        if (!el || el.closest("script, style, #flow, #archDetail, .lang-switch")) return NodeFilter.FILTER_REJECT;
+        return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var n;
+    while ((n = walker.nextNode())) textNodes.push({ node: n, pt: n.nodeValue });
+  })();
+
+  var attrNodes = [];
+  document.querySelectorAll("[alt], [aria-label]").forEach(function (el) {
+    if (el.closest(".lang-switch")) return;
+    ["alt", "aria-label"].forEach(function (attr) {
+      if (el.hasAttribute(attr)) attrNodes.push({ el: el, attr: attr, pt: el.getAttribute(attr) });
+    });
   });
+
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var metaDescPt = metaDesc ? metaDesc.getAttribute("content") : "";
+  var titlePt = document.title;
+
+  function applyLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+    document.title = lang === "en" ? EN[titlePt] : titlePt;
+    if (metaDesc) {
+      metaDesc.setAttribute("content", lang === "en"
+        ? "Marcelo Santos is a backend software engineer in São Paulo: REST APIs and microservices in C# (.NET Core) and Python on AWS (ECS, Lambda, API Gateway, DynamoDB), legacy system integration and observability for investment products. 3x AWS Certified, in IT since 2017."
+        : metaDescPt);
+    }
+    textNodes.forEach(function (item) {
+      if (lang === "pt") { item.node.nodeValue = item.pt; return; }
+      var key = item.pt.trim().replace(/\s+/g, " ");
+      if (Object.prototype.hasOwnProperty.call(EN, key)) {
+        var lead = item.pt.match(/^\s*/)[0];
+        var trail = item.pt.match(/\s*$/)[0];
+        item.node.nodeValue = lead + EN[key] + trail;
+      }
+    });
+    attrNodes.forEach(function (item) {
+      item.el.setAttribute(item.attr, lang === "en" && EN[item.pt] ? EN[item.pt] : item.pt);
+    });
+    document.querySelectorAll(".lang-btn").forEach(function (btn) {
+      var active = btn.getAttribute("data-lang") === lang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    renderFlow();
+    select(selectedLayer);
+  }
+
+  document.querySelectorAll(".lang-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () { applyLang(btn.getAttribute("data-lang")); });
+  });
+
+  renderFlow();
   select(2);
 
   var copyBtn = document.getElementById("copyBtn");
   copyBtn.addEventListener("click", function () {
     var url = "https://www.linkedin.com/in/marcelo-santos-tecnologia";
     function done() {
-      copyBtn.textContent = "Link copiado ✓";
-      setTimeout(function () { copyBtn.textContent = "Copiar link do perfil"; }, 2200);
+      copyBtn.textContent = currentLang === "en" ? "Link copied ✓" : "Link copiado ✓";
+      setTimeout(function () {
+        copyBtn.textContent = currentLang === "en" ? "Copy profile link" : "Copiar link do perfil";
+      }, 2200);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(done, function () { copyBtn.textContent = url; });
