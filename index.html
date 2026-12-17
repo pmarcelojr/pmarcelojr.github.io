@@ -979,7 +979,7 @@
   var flow = document.getElementById("flow");
   var detail = document.getElementById("archDetail");
   var buttons = [];
-  var selectedLayer = 2;
+  var selectedLayer = 0;
 
   function renderFlow() {
     flow.innerHTML = "";
@@ -1071,7 +1071,7 @@
   });
 
   renderFlow();
-  select(2);
+  select(0);
 
   var copyBtn = document.getElementById("copyBtn");
   copyBtn.addEventListener("click", function () {
