@@ -179,6 +179,10 @@
   .case li{color:var(--muted);font-size:14px;display:flex;gap:9px}
   .case li::before{content:"▸";color:var(--accent-soft);font-family:"JetBrains Mono",monospace;font-weight:700}
   .case .tags{margin-top:auto;padding-top:18px}
+  .case-link{margin-top:18px;display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;
+    padding:10px 16px;border-radius:10px;border:1px solid var(--accent-strong);color:var(--accent-soft);
+    font-weight:700;font-size:14.5px;text-decoration:none;transition:background .15s,color .15s}
+  .case-link:hover{background:var(--chip);color:var(--chip-ink)}
   .cert-note{margin:16px 2px 0;color:var(--muted);font-size:14.5px}
   .cert-note a{color:var(--accent-soft);font-weight:700}
   .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -383,37 +387,40 @@
   </section>
   <section id="cases">
     <div class="sec-head"><span class="no">03</span><h2>Cases práticos de APIs .NET, Python e AWS</h2></div>
-    <p class="sec-sub">Prova de trabalho, não lista de tecnologia: cases pessoais sobre o meu domínio real, <strong>simulados, com dados fictícios e sem relação com sistemas reais do empregador</strong>, cada um no formato <strong>problema → decisão → prova</strong>. Um case só entra como concluído quando houver <strong>código rodando</strong> — repositório, demo e decisões publicadas. Até lá, ele fica rotulado como está: <strong>em construção</strong>.</p>
+    <p class="sec-sub">Prova de trabalho, não lista de tecnologia: cases pessoais sobre o meu domínio real, <strong>simulados, com dados fictícios e sem relação com sistemas reais do empregador</strong>, cada um no formato <strong>problema → decisão → prova</strong>. Os três já têm <strong>código publicado</strong> em repositórios públicos separados no GitHub — é lá que a prova se confere, sem métrica inventada.</p>
     <div class="cases">
       <article class="case flagship">
-        <div class="case-top"><span class="case-no">case 01 · flagship</span><span class="state">Em construção</span></div>
-        <h3>API de fundos de investimento simulada</h3>
+        <div class="case-top"><span class="case-no">case 01 · flagship</span><span class="state">Código publicado</span></div>
+        <h3>API de fundos conta e ordem simulada</h3>
         <dl>
-          <div><dt>Problema</dt><dd>Mostrar o domínio em que trabalho todos os dias — aportes, resgates e cálculo de cota — de forma simulada, com dados fictícios e sem relação com sistemas reais do empregador.</dd></div>
-          <div><dt>Decisão</dt><dd>Reconstruir do zero com dados fictícios: Clean Architecture, idempotência e outbox, testes automatizados e CI no GitHub Actions, deploy em ECS atrás de API Gateway com Terraform.</dd></div>
-          <div><dt>Prova</dt><dd>Repositório, demo, diagrama e trade-offs documentados quando publicar. Hoje: em construção, sem métrica inventada.</dd></div>
+          <div><dt>Problema</dt><dd>Mostrar o domínio em que trabalho todos os dias — fundos, cotistas, aportes, resgates e posição — de forma simulada, com dados fictícios e sem relação com sistemas reais do empregador.</dd></div>
+          <div><dt>Decisão</dt><dd>API .NET construída do zero com dados fictícios: idempotência obrigatória no aporte e no resgate, validações de negócio, testes automatizados e CI no GitHub Actions.</dd></div>
+          <div><dt>Prova</dt><dd>Código publicado em repositório público no GitHub, com README e decisões documentadas. Sem métrica inventada.</dd></div>
         </dl>
-        <div class="tags"><span class="tag">.NET Core</span><span class="tag">ECS</span><span class="tag">API Gateway</span><span class="tag">DynamoDB</span><span class="tag">Terraform</span></div>
+        <div class="tags"><span class="tag">.NET Core</span><span class="tag">idempotência</span><span class="tag">testes</span><span class="tag">GitHub Actions</span></div>
+        <a class="case-link" href="https://github.com/pmarcelojr/case-fundos-conta-ordem" target="_blank" rel="noopener" aria-label="Ver código no GitHub: API de fundos conta e ordem simulada">Ver código no GitHub ↗</a>
       </article>
       <article class="case">
-        <div class="case-top"><span class="case-no">case 02</span><span class="state planned">Planejado</span></div>
+        <div class="case-top"><span class="case-no">case 02</span><span class="state">Código publicado</span></div>
         <h3>Cloud ⇄ legado: API moderna, legado simulado</h3>
         <dl>
           <div><dt>Problema</dt><dd>Integrar o moderno ao legado é parte central da minha trajetória no mercado financeiro — e quase nenhum portfólio backend mostra como isso se faz.</dd></div>
-          <div><dt>Decisão</dt><dd>API atual conversando com um legado simulado: arquivos posicionais e filas entre os dois mundos, retry, DLQ e reconciliação de divergências.</dd></div>
-          <div><dt>Prova</dt><dd>Contrato de integração versionado e testado, com o fluxo de reconciliação demonstrável. Hoje: planejado.</dd></div>
+          <div><dt>Decisão</dt><dd>Integração simulada em Python: arquivo posicional entre os dois mundos, conciliação, divergências em DLQ, reprocessamento idempotente e retry com backoff.</dd></div>
+          <div><dt>Prova</dt><dd>Código publicado em repositório público no GitHub, com o fluxo de conciliação e reprocessamento demonstrável. Sem métrica inventada.</dd></div>
         </dl>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Lambda</span><span class="tag">filas</span><span class="tag">integração</span></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">arquivo posicional</span><span class="tag">conciliação</span><span class="tag">DLQ</span></div>
+        <a class="case-link" href="https://github.com/pmarcelojr/case-cloud-legado" target="_blank" rel="noopener" aria-label="Ver código no GitHub: cloud e legado simulado">Ver código no GitHub ↗</a>
       </article>
       <article class="case">
-        <div class="case-top"><span class="case-no">case 03</span><span class="state planned">Planejado</span></div>
-        <h3>Lab de observabilidade em AWS</h3>
+        <div class="case-top"><span class="case-no">case 03</span><span class="state">Código publicado</span></div>
+        <h3>Lab de observabilidade</h3>
         <dl>
           <div><dt>Problema</dt><dd>Backend é invisível: quem avalia não vê o sistema rodando, só a lista de tecnologias.</dd></div>
-          <div><dt>Decisão</dt><dd>Instrumentar um serviço pequeno de ponta a ponta — métricas, logs estruturados e traces — com alertas e dashboard sobre ele.</dd></div>
-          <div><dt>Prova</dt><dd>Um incidente simulado, diagnosticado só pela telemetria. Hoje: planejado.</dd></div>
+          <div><dt>Decisão</dt><dd>Serviço pequeno em Python instrumentado de ponta a ponta — logs estruturados e métricas — com script de carga, SLO e alertas documentados.</dd></div>
+          <div><dt>Prova</dt><dd>Código publicado em repositório público no GitHub, incluindo um post-mortem simulado. Sem métrica inventada.</dd></div>
         </dl>
-        <div class="tags"><span class="tag">Datadog</span><span class="tag">Grafana</span><span class="tag">AWS</span><span class="tag">APIs</span></div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">logs estruturados</span><span class="tag">métricas</span><span class="tag">SLO</span></div>
+        <a class="case-link" href="https://github.com/pmarcelojr/case-observabilidade" target="_blank" rel="noopener" aria-label="Ver código no GitHub: lab de observabilidade">Ver código no GitHub ↗</a>
       </article>
     </div>
   </section>
@@ -763,29 +770,35 @@
   "simulados, com dados fictícios e sem relação com sistemas reais do empregador": "simulated, with fictional data and no connection to the employer's real systems",
   ", cada um no formato": ", each in the format",
   "problema → decisão → prova": "problem → decision → proof",
-  ". Um case só entra como concluído quando houver": ". A case study only counts as complete when there is",
-  "código rodando": "running code",
-  "— repositório, demo e decisões publicadas. Até lá, ele fica rotulado como está:": "— repository, demo and decisions published. Until then, it stays labeled as it is:",
-  "em construção": "in progress",
-  "Em construção": "In progress",
-  "API de fundos de investimento simulada": "Simulated investment fund API",
+  ". Os três já têm": ". All three already have",
+  "código publicado": "published code",
+  "em repositórios públicos separados no GitHub — é lá que a prova se confere, sem métrica inventada.": "in separate public repositories on GitHub — that is where the proof can be checked, with no invented metrics.",
+  "Código publicado": "Code published",
+  "API de fundos conta e ordem simulada": "Simulated investment fund (conta e ordem) API",
   "Problema": "Problem",
   "Decisão": "Decision",
   "Prova": "Proof",
-  "Mostrar o domínio em que trabalho todos os dias — aportes, resgates e cálculo de cota — de forma simulada, com dados fictícios e sem relação com sistemas reais do empregador.": "Show the domain I work in every day — contributions, redemptions and share-price (quota) calculation — in simulated form, with fictional data and no connection to the employer's real systems.",
-  "Reconstruir do zero com dados fictícios: Clean Architecture, idempotência e outbox, testes automatizados e CI no GitHub Actions, deploy em ECS atrás de API Gateway com Terraform.": "Rebuild it from scratch with fictional data: Clean Architecture, idempotency and outbox, automated tests and CI on GitHub Actions, deployed on ECS behind API Gateway with Terraform.",
-  "Repositório, demo, diagrama e trade-offs documentados quando publicar. Hoje: em construção, sem métrica inventada.": "Repository, demo, diagram and trade-offs documented when published. Today: in progress, with no invented metrics.",
-  "Planejado": "Planned",
+  "Mostrar o domínio em que trabalho todos os dias — fundos, cotistas, aportes, resgates e posição — de forma simulada, com dados fictícios e sem relação com sistemas reais do empregador.": "Show the domain I work in every day — funds, investors, contributions, redemptions and positions — in simulated form, with fictional data and no connection to the employer's real systems.",
+  "API .NET construída do zero com dados fictícios: idempotência obrigatória no aporte e no resgate, validações de negócio, testes automatizados e CI no GitHub Actions.": "A .NET API built from scratch with fictional data: mandatory idempotency on contributions and redemptions, business validations, automated tests and CI on GitHub Actions.",
+  "Código publicado em repositório público no GitHub, com README e decisões documentadas. Sem métrica inventada.": "Code published in a public GitHub repository, with a README and documented decisions. No invented metrics.",
+  "idempotência": "idempotency",
+  "testes": "tests",
   "Cloud ⇄ legado: API moderna, legado simulado": "Cloud ⇄ legacy: modern API, simulated legacy system",
   "Integrar o moderno ao legado é parte central da minha trajetória no mercado financeiro — e quase nenhum portfólio backend mostra como isso se faz.": "Integrating the modern with the legacy is central to my path in the financial markets — and almost no backend portfolio shows how it is done.",
-  "API atual conversando com um legado simulado: arquivos posicionais e filas entre os dois mundos, retry, DLQ e reconciliação de divergências.": "A current API talking to a simulated legacy system: fixed-width files and queues between the two worlds, retry, DLQ and reconciliation of discrepancies.",
-  "Contrato de integração versionado e testado, com o fluxo de reconciliação demonstrável. Hoje: planejado.": "A versioned, tested integration contract, with a demonstrable reconciliation flow. Today: planned.",
-  "filas": "queues",
-  "integração": "integration",
-  "Lab de observabilidade em AWS": "Observability lab on AWS",
+  "Integração simulada em Python: arquivo posicional entre os dois mundos, conciliação, divergências em DLQ, reprocessamento idempotente e retry com backoff.": "A simulated integration in Python: a fixed-width file between the two worlds, reconciliation, discrepancies in a DLQ, idempotent reprocessing and retry with backoff.",
+  "Código publicado em repositório público no GitHub, com o fluxo de conciliação e reprocessamento demonstrável. Sem métrica inventada.": "Code published in a public GitHub repository, with a demonstrable reconciliation and reprocessing flow. No invented metrics.",
+  "arquivo posicional": "fixed-width file",
+  "conciliação": "reconciliation",
+  "Lab de observabilidade": "Observability lab",
   "Backend é invisível: quem avalia não vê o sistema rodando, só a lista de tecnologias.": "Backend is invisible: whoever evaluates it does not see the system running, only the list of technologies.",
-  "Instrumentar um serviço pequeno de ponta a ponta — métricas, logs estruturados e traces — com alertas e dashboard sobre ele.": "Instrument a small service end to end — metrics, structured logs and traces — with alerts and a dashboard on top of it.",
-  "Um incidente simulado, diagnosticado só pela telemetria. Hoje: planejado.": "A simulated incident, diagnosed from telemetry alone. Today: planned.",
+  "Serviço pequeno em Python instrumentado de ponta a ponta — logs estruturados e métricas — com script de carga, SLO e alertas documentados.": "A small Python service instrumented end to end — structured logs and metrics — with a load script, SLO and documented alerts.",
+  "Código publicado em repositório público no GitHub, incluindo um post-mortem simulado. Sem métrica inventada.": "Code published in a public GitHub repository, including a simulated post-mortem. No invented metrics.",
+  "logs estruturados": "structured logs",
+  "métricas": "metrics",
+  "Ver código no GitHub ↗": "View code on GitHub ↗",
+  "Ver código no GitHub: API de fundos conta e ordem simulada": "View code on GitHub: simulated investment fund (conta e ordem) API",
+  "Ver código no GitHub: cloud e legado simulado": "View code on GitHub: simulated cloud and legacy integration",
+  "Ver código no GitHub: lab de observabilidade": "View code on GitHub: observability lab",
   "Experiência em backend e mercado financeiro": "Experience in backend and financial markets",
   "Em TI desde 2017: do suporte e infraestrutura no MASP à engenharia de software no mercado financeiro. Descrições em alto nível, sem dados internos dos empregadores — o foco é o que cada etapa construiu.": "In IT since 2017: from support and infrastructure at MASP to software engineering in the financial markets. High-level descriptions, with no internal employer data — the focus is what each stage built.",
   "abr/2024 — atual": "Apr 2024 — present",
