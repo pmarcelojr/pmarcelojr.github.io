@@ -101,3 +101,13 @@ body{background:radial-gradient(900px 500px at 85% -5%,rgba(228,87,46,.16),trans
 .sec-head h2{letter-spacing:-.02em}
 .portrait img{border-color:rgba(228,87,46,.5)}
 .brand img{filter:drop-shadow(0 4px 14px rgba(228,87,46,.35))}
+
+/* Ajustes finos pedidos: foto contida, JSON formatado, laranja suave como antes */
+.portrait{width:100%;max-width:340px;margin:0 auto;justify-self:center}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.terminal{white-space:pre;line-height:1.75;padding:22px 20px;font-size:.86rem}
+.terminal .k{color:#F2825B;font-weight:600}
+.terminal .s{color:#D9C7B4}
+.terminal .n{color:#F59A73;font-weight:600}
+.terminal .m{color:#E8E6E3}
+@media(max-width:640px){.terminal{font-size:.74rem;padding:18px 14px;line-height:1.7}.portrait{max-width:300px}}
