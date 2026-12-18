@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import { content, LINKEDIN, type Lang } from '../data/content';
+
+interface Props { lang: Lang; title?: string; description?: string; }
+const { lang, title, description } = Astro.props;
+const c = content[lang];
+const base = lang === 'en' ? '/en/' : '/';
+const altBase = lang === 'en' ? '/' : '/en/';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang={lang === 'pt' ? 'pt-BR' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ?? c.title}</title>
+    <meta name="description" content={description ?? c.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="pt-BR" href={new URL('/', Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site)} />
+    <link rel="icon" type="image/webp" href="/assets/logo-marcelo-santos-ms.webp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title ?? c.title} />
+    <meta property="og:description" content={description ?? c.description} />
+    <meta property="og:image" content={new URL('/assets/og-logo.webp', Astro.site)} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="alternate" type="application/rss+xml" title="Marcelo Santos — Blog" href="/rss.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href={base}>
+          <img src="/assets/logo-marcelo-santos-ms.webp" alt="Marcelo Santos" width="40" height="40" />
+          <span><b>Marcelo Santos</b><span>Backend .NET {lang === 'pt' ? 'e' : 'and'} Python · APIs · AWS</span></span>
+        </a>
+        <nav class="main" aria-label={lang === 'pt' ? 'Navegação' : 'Navigation'}>
+          {c.nav.map(([label, href]) => <a href={href.startsWith('#') ? `${base}${href}` : href}>{label}</a>)}
+        </nav>
+        <span class="lang">
+          <a href="/" aria-current={lang === 'pt' ? 'true' : undefined}>PT</a> |
+          <a href="/en/" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+        </span>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site">
+      <div class="wrap">
+        <b style="color:var(--branco)">Marcelo Santos</b><br />
+        Backend .NET {lang === 'pt' ? 'e' : 'and'} Python · APIs · AWS<br />
+        3x AWS Certified · São Paulo, Brasil
+        <nav aria-label={lang === 'pt' ? 'Navegação do rodapé' : 'Footer navigation'}>
+          {c.footerNav.map(([label, href]) => <a href={href.startsWith('#') ? `${base}${href}` : href}>{label}</a>)}
+          <a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn ↗</a>
+        </nav>
+        <h3>{c.editorialTitle}</h3>
+        {c.editorial.map((p) => <p>{p}</p>)}
+        <p>{c.copyright}</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' });
+---
+<Base lang={post.data.lang} title={`${post.data.title} — Marcelo Santos`} description={post.data.description}>
+  <div class="wrap">
+    <section>
+      <article class="post">
+        <p class="mono"><a href="/blog/">← blog</a></p>
+        <h1>{post.data.title}</h1>
+        <p class="mono">
+          {fmt(post.data.pubDate)}
+          {post.data.updatedDate && ` · atualizado em ${fmt(post.data.updatedDate)}`}
+        </p>
+        <p>{post.data.tags.map((t) => <span class="tag">{t}</span>)}</p>
+        <Content />
+      </article>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import { content, LINKEDIN, type Lang } from '../data/content';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const c = content[lang];
+---
+<Base lang={lang}>
+  <div class="wrap">
+    <section>
+      <span class="badge">{c.badge}</span>
+      <h1>{c.h1a}<span class="accent">{c.h1b}</span></h1>
+      <p class="lead">{c.lead}</p>
+      <div class="cta">
+        <a class="btn primary" href="#cases">{c.ctaCases}</a>
+        <a class="btn" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href={c.pdf} download>{c.ctaPdf}</a>
+      </div>
+      <div class="stats">
+        {c.stats.map(([b, s]) => <div class="stat"><b>{b}</b><span>{s}</span></div>)}
+      </div>
+      <div class="terminal" aria-label="GET /marcelo-santos">{`GET /marcelo-santos → 200 OK
+{
+  "nome": "Marcelo Santos",
+  "cargo": "Software Engineer @ Itaú Unibanco",
+  "area": "mercado financeiro · produtos de investimento",
+  "stack": [".NET Core", "Python", "AWS", "Terraform"],
+  "aws": ["ECS", "Lambda", "API Gateway", "DynamoDB", "S3"],
+  "integracao": "cloud ⇄ sistemas legados",
+  "dados_e_mensageria": ["Redis", "Kafka", "MongoDB"],
+  "observabilidade": ["Datadog", "Grafana", "CloudWatch"],
+  "ia": "Devin Cloud · desenvolvimento assistido por IA",
+  "certificacoes_aws": 3,
+  "experiencia_ti_anos": "9+ (desde 2017)",
+  "base": "São Paulo, Brasil"
+}
+// backend .net e python`}</div>
+    </section>
+
+    <section id="sobre">
+      <div class="sec-head"><span class="no">{c.aboutNo}</span><h2>{c.aboutTitle}</h2></div>
+      <div class="about-grid">
+        <div>
+          <p class="lead">{c.about}</p>
+          <div class="grid">
+            {c.pillars.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}
+          </div>
+        </div>
+        <figure class="portrait">
+          <img src="/assets/marcelo-londres.jpg" alt={c.photoAlt} width="800" height="1000" loading="lazy" />
+        </figure>
+      </div>
+    </section>
+
+    <section id="anatomia">
+      <div class="sec-head"><span class="no">{c.anatomyNo}</span><h2>{c.anatomyTitle}</h2></div>
+      <p class="lead">{c.anatomyLead}</p>
+      <p class="mono">// {lang === 'pt' ? 'clique numa camada para inspecionar' : 'click a layer to inspect'}</p>
+      <div class="flow" id="flow">
+        {c.layers.map((l, i) => (
+          <>
+            {i > 0 && <span class="arrow" aria-hidden="true">→</span>}
+            <button type="button" class="node" aria-pressed={i === 0 ? 'true' : 'false'} data-layer={i}>
+              <span aria-hidden="true">{l.glyph}</span><b>{l.name}</b><span>{l.sub}</span>
+            </button>
+          </>
+        ))}
+      </div>
+      <div class="card detail" id="archDetail">
+        <h3 id="archTitle">{c.layers[0].title}</h3>
+        <p id="archText">{c.layers[0].text}</p>
+      </div>
+      <script define:vars={{ layers: c.layers }}>
+        const buttons = document.querySelectorAll('[data-layer]');
+        const title = document.getElementById('archTitle');
+        const text = document.getElementById('archText');
+        buttons.forEach((b) => b.addEventListener('click', () => {
+          const i = Number(b.dataset.layer);
+          buttons.forEach((x, j) => x.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+          title.textContent = layers[i].title;
+          text.textContent = layers[i].text;
+        }));
+      </script>
+    </section>
+
+    <section id="cases">
+      <div class="sec-head"><span class="no">{c.casesNo}</span><h2>{c.casesTitle}</h2></div>
+      <p class="lead">{c.casesLead}</p>
+      <div class="grid">
+        {c.cases.map((k) => (
+          <article class="card">
+            <p class="mono">{k.kicker} · <span style="color:var(--laranja)">{c.published}</span></p>
+            <h3>{k.title}</h3>
+            <p><b>{c.labels.problem}.</b> {k.problem}</p>
+            <p><b>{c.labels.decision}.</b> {k.decision}</p>
+            <p><b>{c.labels.proof}.</b> {k.proof}</p>
+            <p>{k.tags.map((t) => <span class="tag">{t}</span>)}</p>
+            <a href={k.url} target="_blank" rel="noopener">{c.viewCode}</a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <div class="sec-head"><span class="no">{c.expNo}</span><h2>{c.expTitle}</h2></div>
+      <p class="lead">{c.expLead}</p>
+      <div class="timeline">
+        {c.jobs.map((j) => (
+          <article class={`job${j.current ? ' current' : ''}`}>
+            <span class="when">{j.when}</span>
+            <h3>{j.role} <span style="color:var(--muted)">· {j.org}</span></h3>
+            <ul>{j.bullets.map((b) => <li>{b}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="sec-head"><span class="no">{c.stackNo}</span><h2>{c.stackTitle}</h2></div>
+      <p class="lead">{c.stackLead}</p>
+      <div class="grid">
+        {c.stack.map(([mono, title, items]) => (
+          <div class="card">
+            <p class="mono">{mono}</p><h3>{title}</h3>
+            <p>{items.map((t) => <span class="tag">{t}</span>)}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="certificacoes">
+      <div class="sec-head"><span class="no">{c.certNo}</span><h2>{c.certTitle}</h2></div>
+      <p class="lead">{c.certLead}</p>
+      <div class="grid">
+        {c.certs.map(([k, t, d]) => <div class="card"><p class="mono">{k}</p><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+      <h3 style="margin-top:28px">{c.alsoInProfile}</h3>
+      <p>{c.otherCerts.map((t) => <span class="tag">{t}</span>)}</p>
+      <div class="grid" style="margin-top:20px">
+        {c.education.map(([t, when, d]) => <div class="card"><p class="mono">{when}</p><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </section>
+
+    <section id="principios">
+      <div class="sec-head"><span class="no">{c.principlesNo}</span><h2>{c.principlesTitle}</h2></div>
+      <p class="lead">{c.principlesLead}</p>
+      <div class="grid">
+        {c.principles.map(([t, d], i) => <div class="card"><p class="mono">// 0{i + 1}</p><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </section>
+
+    <section id="recomendacao">
+      <div class="sec-head"><span class="no">{c.recNo}</span><h2>{c.recTitle}</h2></div>
+      <div class="card">
+        <p class="mono">// {lang === 'pt' ? 'recomendação no LinkedIn' : 'LinkedIn recommendation'}</p>
+        <p class="quote">{c.recQuote}</p>
+        <p><b>{c.recWho}</b></p>
+      </div>
+    </section>
+
+    <section id="contato">
+      <h2>{c.contactTitle}</h2>
+      <p class="lead">{c.contactLead}</p>
+      <div class="cta">
+        <a class="btn primary" href={LINKEDIN} target="_blank" rel="noopener">{c.contactCta}</a>
+        <a class="btn" href={c.pdf} download>{c.ctaPdf}</a>
+      </div>
+    </section>
+  </div>
+</Base>
