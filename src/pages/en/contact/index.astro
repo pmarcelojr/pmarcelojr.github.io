@@ -18,17 +18,43 @@ import { LINKEDIN } from '../../../data/content';
         <div class="card"><h3>2 · Problem</h3><p>What the problem or opportunity is, no detours.</p></div>
         <div class="card"><h3>3 · Timeline</h3><p>If there is a deadline, say so. It changes reply priority.</p></div>
       </div>
-      <h2>Message template</h2>
-      <p class="lead">Copy, fill in and paste on LinkedIn. Three lines and I know what it is about.</p>
-      <div class="template" id="modelo">Hi Marcelo. I am [name], from [company/project].
-Context: [company, project or study]
-Problem/opportunity: [in one sentence]
-Timeline: [if any]</div>
-      <div class="cta"><button class="btn primary" id="copiar" type="button">Copy template</button></div>
+      <h2>Build your message</h2>
+      <p class="lead">Fill this in and I will format the text. Copy it and paste on LinkedIn, no thinking about format.</p>
+      <form class="form" id="form-contato">
+        <label>Your name<input name="nome" required autocomplete="name" placeholder="E.g. Ana Silva" /></label>
+        <label>Company or project<input name="empresa" placeholder="E.g. fintech, personal project, study" /></label>
+        <label>Type of conversation
+          <select name="tipo">
+            <option>Recruiting / role</option>
+            <option>Freelance project</option>
+            <option>Consulting / mentoring</option>
+            <option>Technical exchange</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Problem or opportunity<textarea name="problema" rows="3" required placeholder="In one or two sentences, no detours"></textarea></label>
+        <label>Timeline, if any<input name="prazo" placeholder="E.g. January, no rush, urgent" /></label>
+      </form>
+      <div class="template" id="modelo">Fill in the fields above and the message appears here.</div>
+      <div class="cta">
+        <button class="btn primary" id="copiar" type="button">Copy message</button>
+        <a class="btn" href={LINKEDIN} target="_blank" rel="noopener">Open LinkedIn ↗</a>
+      </div>
       <script>
+        const form = document.getElementById('form-contato');
+        const modelo = document.getElementById('modelo');
+        const montar = () => {
+          const d = new FormData(form);
+          const nome = d.get('nome') || '[name]';
+          const empresa = d.get('empresa') || '[company/project]';
+          modelo.textContent = `Hi Marcelo. I am ${nome}, from ${empresa}.
+Type of conversation: ${d.get('tipo')}
+Problem/opportunity: ${d.get('problema') || '[in one sentence]'}
+Timeline: ${d.get('prazo') || 'no set timeline'}`;
+        };
+        form?.addEventListener('input', montar); montar();
         document.getElementById('copiar')?.addEventListener('click', async (e) => {
-          const t = document.getElementById('modelo')?.textContent ?? '';
-          await navigator.clipboard.writeText(t);
+          await navigator.clipboard.writeText(modelo.textContent);
           e.currentTarget.textContent = 'Copied ✓';
         });
       </script>
