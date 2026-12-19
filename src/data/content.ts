@@ -11,7 +11,7 @@ export const content = {
       'Software Engineer backend .NET e Python, APIs e AWS para sistemas financeiros que não podem errar. 3x AWS Certified, São Paulo, Brasil.',
     nav: [
       ['Sobre', '#sobre'], ['Cases', '#cases'], ['Experiência', '#experiencia'],
-      ['Stack', '#stack'], ['Certificações', '#certificacoes'], ['Blog', '/blog/'], ['Contato', '#contato'],
+      ['Stack', '#stack'], ['Certificações', '#certificacoes'], ['Blog', '/blog/'], ['Contato', '/contato/'],
     ],
     badge: '200 OK · Software Engineer @ Itaú Unibanco',
     h1a: 'Backend .NET e Python para ', h1b: 'sistemas financeiros que não podem errar',
@@ -159,7 +159,7 @@ export const content = {
     contactLead:
       'O LinkedIn é o canal direto para falar de backend .NET e Python, APIs em AWS e integração com legado — ou para acompanhar os cases conforme forem saindo do papel. Para agilizar a conversa, conte em uma frase: qual é o contexto (empresa, projeto ou estudo); qual é o problema ou a oportunidade; qual é o prazo, se houver um.',
     contactCta: 'Abrir LinkedIn ↗',
-    footerNav: [['Sobre', '#sobre'], ['Cases práticos', '#cases'], ['Experiência', '#experiencia'], ['Stack backend', '#stack'], ['Certificações AWS', '#certificacoes'], ['Blog', '/blog/'], ['Contato', '#contato']],
+    footerNav: [['Sobre', '#sobre'], ['Cases práticos', '#cases'], ['Experiência', '#experiencia'], ['Stack backend', '#stack'], ['Certificações AWS', '#certificacoes'], ['Blog', '/blog/'], ['Contato', '/contato/']],
     editorialTitle: 'Política editorial',
     editorial: [
       'Conteúdo autoral de Marcelo Santos, escrito para mostrar como trabalho — não para inflar o perfil. Número e resultado só aparecem quando forem verificáveis.',
@@ -174,7 +174,7 @@ export const content = {
       'Backend software engineer in .NET and Python, APIs and AWS for financial systems that cannot afford to be wrong. 3x AWS Certified, São Paulo, Brazil.',
     nav: [
       ['About', '#sobre'], ['Cases', '#cases'], ['Experience', '#experiencia'],
-      ['Stack', '#stack'], ['Certifications', '#certificacoes'], ['Blog', '/blog/'], ['Contact', '#contato'],
+      ['Stack', '#stack'], ['Certifications', '#certificacoes'], ['Blog', '/blog/'], ['Contact', '/en/contact/'],
     ],
     badge: '200 OK · Software Engineer @ Itaú Unibanco',
     h1a: 'Backend .NET and Python for ', h1b: 'financial systems that cannot afford to be wrong',
@@ -322,7 +322,7 @@ export const content = {
     contactLead:
       'LinkedIn is the direct channel to talk about backend .NET and Python, APIs on AWS and legacy integration — or to follow the cases as they leave the drawing board. To speed up the conversation, say in one sentence: the context (company, project or study); the problem or opportunity; and the deadline, if there is one.',
     contactCta: 'Open LinkedIn ↗',
-    footerNav: [['About', '#sobre'], ['Case studies', '#cases'], ['Experience', '#experiencia'], ['Backend stack', '#stack'], ['AWS certifications', '#certificacoes'], ['Blog', '/blog/'], ['Contact', '#contato']],
+    footerNav: [['About', '#sobre'], ['Case studies', '#cases'], ['Experience', '#experiencia'], ['Backend stack', '#stack'], ['AWS certifications', '#certificacoes'], ['Blog', '/blog/'], ['Contact', '/en/contact/']],
     editorialTitle: 'Editorial policy',
     editorial: [
       'Original content by Marcelo Santos, written to show how I work — not to inflate the profile. Numbers and results only appear when verifiable.',
