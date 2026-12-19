@@ -18,6 +18,20 @@ import { LINKEDIN } from '../../../data/content';
         <div class="card"><h3>2 · Problem</h3><p>What the problem or opportunity is, no detours.</p></div>
         <div class="card"><h3>3 · Timeline</h3><p>If there is a deadline, say so. It changes reply priority.</p></div>
       </div>
+      <h2>Message template</h2>
+      <p class="lead">Copy, fill in and paste on LinkedIn. Three lines and I know what it is about.</p>
+      <div class="template" id="modelo">Hi Marcelo. I am [name], from [company/project].
+Context: [company, project or study]
+Problem/opportunity: [in one sentence]
+Timeline: [if any]</div>
+      <div class="cta"><button class="btn primary" id="copiar" type="button">Copy template</button></div>
+      <script>
+        document.getElementById('copiar')?.addEventListener('click', async (e) => {
+          const t = document.getElementById('modelo')?.textContent ?? '';
+          await navigator.clipboard.writeText(t);
+          e.currentTarget.textContent = 'Copied ✓';
+        });
+      </script>
       <p class="lead">Based in São Paulo, Brazil. I reply on LinkedIn, no form and no middleman.</p>
     </section>
   </div>

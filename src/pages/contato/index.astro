@@ -18,6 +18,20 @@ import { LINKEDIN } from '../../data/content';
         <div class="card"><h3>2 · Problema</h3><p>Qual é o problema ou a oportunidade, sem rodeio.</p></div>
         <div class="card"><h3>3 · Prazo</h3><p>Se houver um prazo, diga. Isso muda a prioridade da resposta.</p></div>
       </div>
+      <h2>Modelo de mensagem</h2>
+      <p class="lead">Copia, preenche e cola no LinkedIn. Três linhas e eu já sei do que se trata.</p>
+      <div class="template" id="modelo">Olá, Marcelo. Sou [nome], de [empresa/projeto].
+Contexto: [empresa, projeto ou estudo]
+Problema/oportunidade: [em uma frase]
+Prazo: [se houver]</div>
+      <div class="cta"><button class="btn primary" id="copiar" type="button">Copiar modelo</button></div>
+      <script>
+        document.getElementById('copiar')?.addEventListener('click', async (e) => {
+          const t = document.getElementById('modelo')?.textContent ?? '';
+          await navigator.clipboard.writeText(t);
+          e.currentTarget.textContent = 'Copiado ✓';
+        });
+      </script>
       <p class="lead">Base: São Paulo, Brasil. Respondo pelo LinkedIn, sem formulário e sem intermediário.</p>
     </section>
   </div>

@@ -111,3 +111,4 @@ body{background:radial-gradient(900px 500px at 85% -5%,rgba(228,87,46,.16),trans
 .terminal .n{color:#F59A73;font-weight:600}
 .terminal .m{color:#E8E6E3}
 @media(max-width:640px){.terminal{font-size:.74rem;padding:18px 14px;line-height:1.7}.portrait{max-width:300px}}
+.template{background:#1d1d1c;border:1px solid var(--border);border-radius:var(--radius);padding:20px;font-family:var(--mono);font-size:.88rem;white-space:pre-wrap;color:var(--muted)}
