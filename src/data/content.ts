@@ -20,7 +20,7 @@ export const content = {
     pdf: '/assets/marcelo-santos-perfil.pdf',
     stats: [
       ['9+ anos', 'em TI, desde 2017'], ['3x AWS', 'certificações AWS'],
-      ['desde 2020', 'no Itaú Unibanco'], ['Pleno', 'engenharia de TI desde abr/2024'],
+      ['3 cases', 'código público com CI verde'], ['Pleno', 'engenharia de TI desde abr/2024'],
     ],
     aboutNo: '01', aboutTitle: 'Sobre — backend .NET e Python',
     about:
@@ -31,7 +31,16 @@ export const content = {
       ['Cloud AWS para backend', 'Serviços rodando em ECS e Lambda atrás do API Gateway, com DynamoDB e S3 na persistência — tudo provisionado com Terraform e CloudFormation e entregue via CI/CD.'],
       ['Cloud ⇄ legado', 'Evolução de plataformas em ambiente híbrido: nuvem pública e privada integradas a sistemas legados, com monitoramento e automação.'],
     ],
-    anatomyNo: '02', anatomyTitle: 'Anatomia de um backend financeiro em AWS',
+    expAreasNo: '02', expAreasTitle: 'Áreas de expertise',
+    expAreasLead: 'Problemas que eu resolvo, não lista de ferramenta.',
+    expAreas: [
+      ['APIs financeiras idempotentes', 'Aporte, resgate e posição sem processar duas vezes: chave de idempotência, validação de negócio e erro previsível.'],
+      ['Integração cloud e legado', 'Nuvem conversando com sistema legado sem parar a operação: arquivo, conciliação, DLQ e reprocessamento seguro.'],
+      ['Observabilidade', 'Log estruturado, métrica, SLO e alerta desde o desenho, não depois do primeiro incidente.'],
+      ['Mensageria e eventos', 'Kafka desacoplando serviços, com retry, backoff e efeito idempotente no consumo.'],
+      ['Modernização sem big bang', 'Evoluir plataforma em passos verificáveis, com IaC, CI/CD e monitoramento no caminho.'],
+    ],
+    anatomyNo: '03', anatomyTitle: 'Anatomia de um backend financeiro em AWS',
     anatomyLead:
       'O caminho típico de uma requisição em um backend financeiro: dos canais digitais à borda na AWS, aos serviços .NET e Python, à persistência e aos sistemas legados. Toque em cada camada.',
     layers: [
@@ -41,7 +50,7 @@ export const content = {
       { glyph: '▦', name: 'Dados', sub: 'DynamoDB · S3 · Redis', title: 'Persistência dos serviços', text: 'DynamoDB para acesso rápido, S3 para objetos e arquivos e Redis como cache, com bancos relacionais como SQL Server e PostgreSQL onde o modelo pede e mensageria com Kafka desacoplando os serviços. Quando há ingestão ou ETL no caminho, Glue e Firehose entram como apoio — a camada existe para servir às APIs, não o contrário.' },
       { glyph: '⌘', name: 'Legado', sub: 'sistemas legados', title: 'A integração com o legado', text: 'Parte crítica do trabalho: fazer a plataforma moderna conversar com sistemas legados de grande porte, evoluindo os dois lados sem interromper a operação — com IaC, CI/CD e monitoramento no caminho.' },
     ],
-    casesNo: '03', casesTitle: 'Cases práticos de APIs .NET, Python e AWS',
+    casesNo: '04', casesTitle: 'Cases práticos de APIs .NET, Python e AWS',
     casesLead:
       'Prova de trabalho, não lista de tecnologia: cases pessoais sobre o meu domínio real, simulados, com dados fictícios e sem relação com sistemas reais do empregador, cada um no formato problema → decisão → prova. Os três já têm código publicado em repositórios públicos separados no GitHub — é lá que a prova se confere, sem métrica inventada.',
     published: 'Código publicado', viewCode: 'Ver código no GitHub ↗',
@@ -72,7 +81,7 @@ export const content = {
         url: 'https://github.com/pmarcelojr/case-observabilidade',
       },
     ],
-    expNo: '04', expTitle: 'Experiência em backend e mercado financeiro',
+    expNo: '05', expTitle: 'Experiência em backend e mercado financeiro',
     expLead:
       'Em TI desde 2017: do suporte e infraestrutura no MASP à engenharia de software no mercado financeiro. Descrições em alto nível, sem dados internos dos empregadores — o foco é o que cada etapa construiu.',
     jobs: [
@@ -118,7 +127,7 @@ export const content = {
         ],
       },
     ],
-    stackNo: '05', stackTitle: 'Stack backend: .NET, Python, APIs e AWS',
+    stackNo: '06', stackTitle: 'Stack backend: .NET, Python, APIs e AWS',
     stackLead:
       'Todas as tecnologias da trajetória, separadas por camada: .NET, Python, APIs e AWS no centro, com mensageria, cache, observabilidade, servidores e IA sustentando o serviço em produção. O restante é apoio e a base que mantém a operação de pé.',
     stack: [
@@ -131,7 +140,7 @@ export const content = {
       ['// servidores e operação', 'A base que sustenta tudo', ['Linux', 'Windows Server', 'Unix', 'Administração de servidores', 'Automação', 'Redes', 'Backups', 'Segurança de dados', 'Protheus (TOTVS)']],
       ['// ia e produtividade', 'Desenvolvimento assistido por IA', ['Devin Cloud', 'Agentes de IA', 'IA generativa aplicada ao desenvolvimento', 'Automação com IA']],
     ] as [string, string, string[]][],
-    certNo: '06', certTitle: 'Certificações AWS e formação',
+    certNo: '07', certTitle: 'Certificações AWS e formação',
     certLead: 'Três certificações AWS no perfil — arquitetura, desenvolvimento e fundamentos — dentro de um total de 24 certificados.',
     certs: [
       ['AWS · ASSOCIATE', 'Solutions Architect – Associate', 'Desenho de arquiteturas escaláveis, seguras e eficientes em custo na AWS.'],
@@ -144,7 +153,7 @@ export const content = {
       ['Pós-graduação em Cloud Computing', '2023', 'Instituto de Gestão e Tecnologia da Informação (IGTI), com bootcamps profissionais de Azure e AWS.'],
       ['Sistemas de Informação', '2018 — 2022', 'Universidade Paulista (UNIP).'],
     ],
-    principlesNo: '07', principlesTitle: 'Como eu trabalho',
+    principlesNo: '08', principlesTitle: 'Como eu trabalho',
     principlesLead: 'Quatro princípios que aparecem em qualquer sistema que eu construo — no trabalho ou nos cases pessoais.',
     principles: [
       ['Confiabilidade é funcionalidade', 'Em sistema financeiro, errar custa dinheiro e confiança. Idempotência, reconciliação e testes não são enfeite: são o produto.'],
@@ -152,7 +161,7 @@ export const content = {
       ['Observabilidade desde o desenho', 'Serviço que só avisa por reclamação já falhou duas vezes. Monitoramento e automação entram no desenho, não depois do primeiro incidente.'],
       ['Decisão com trade-off explícito', 'Clean Architecture, SOLID e 12 Factors como ferramentas, não dogma: cada escolha com o custo declarado e a alternativa descartada registrada.'],
     ],
-    recNo: '08', recTitle: 'Quem trabalhou comigo',
+    recNo: '09', recTitle: 'Quem trabalhou comigo',
     recQuote: 'Aprendizado rápido e autodidata: evoluiu de projetos com IoT para servidores, infraestrutura e cloud, com trabalho em equipe e persistência como marcas do caminho.',
     recWho: 'Leandro Udala Reis · Tech Lead, trabalhou com Marcelo',
     contactTitle: 'Vamos conectar?',
@@ -194,7 +203,16 @@ export const content = {
       ['AWS cloud for backend', 'Services running on ECS and Lambda behind API Gateway, with DynamoDB and S3 for persistence — all provisioned with Terraform and CloudFormation and delivered via CI/CD.'],
       ['Cloud ⇄ legacy', 'Platform evolution in hybrid environments: public and private cloud integrated with legacy systems, with monitoring and automation.'],
     ],
-    anatomyNo: '02', anatomyTitle: 'Anatomy of a financial backend on AWS',
+    expAreasNo: '02', expAreasTitle: 'Areas of expertise',
+    expAreasLead: 'Problems I solve, not a tool list.',
+    expAreas: [
+      ['Idempotent financial APIs', 'Deposits, withdrawals and positions without processing twice: idempotency keys, business validation and predictable errors.'],
+      ['Cloud and legacy integration', 'Cloud talking to legacy systems without stopping operations: files, reconciliation, DLQ and safe reprocessing.'],
+      ['Observability', 'Structured logs, metrics, SLOs and alerts from the design, not after the first incident.'],
+      ['Messaging and events', 'Kafka decoupling services, with retry, backoff and idempotent consumption.'],
+      ['Modernization without big bang', 'Evolving platforms in verifiable steps, with IaC, CI/CD and monitoring along the way.'],
+    ],
+    anatomyNo: '03', anatomyTitle: 'Anatomy of a financial backend on AWS',
     anatomyLead:
       'The typical path of a request in a financial backend: from digital channels to the AWS edge, to .NET and Python services, to persistence and legacy systems. Tap each layer.',
     layers: [
@@ -204,7 +222,7 @@ export const content = {
       { glyph: '▦', name: 'Data', sub: 'DynamoDB · S3 · Redis', title: 'Service persistence', text: 'DynamoDB for fast access, S3 for objects and files and Redis as cache, with relational databases such as SQL Server and PostgreSQL where the model calls for them and Kafka messaging decoupling the services. When ingestion or ETL is in the path, Glue and Firehose come in as support — the layer exists to serve the APIs, not the other way around.' },
       { glyph: '⌘', name: 'Legacy', sub: 'legacy systems', title: 'Integration with the legacy', text: 'A critical part of the work: making the modern platform talk to large-scale legacy systems, evolving both sides without interrupting operations — with IaC, CI/CD and monitoring along the way.' },
     ],
-    casesNo: '03', casesTitle: 'Practical case studies: .NET, Python and AWS APIs',
+    casesNo: '04', casesTitle: 'Practical case studies: .NET, Python and AWS APIs',
     casesLead:
       'Proof of work, not a technology list: personal cases about my real domain, simulated, with fictional data and no relation to real employer systems, each in problem → decision → proof format. All three already have code published in separate public GitHub repositories — that is where the proof is checked, with no invented metrics.',
     published: 'Code published', viewCode: 'View code on GitHub ↗',
@@ -235,7 +253,7 @@ export const content = {
         url: 'https://github.com/pmarcelojr/case-observabilidade',
       },
     ],
-    expNo: '04', expTitle: 'Experience in backend and financial markets',
+    expNo: '05', expTitle: 'Experience in backend and financial markets',
     expLead:
       'In IT since 2017: from support and infrastructure at MASP to software engineering in the financial market. High-level descriptions, no internal employer data — the focus is what each stage built.',
     jobs: [
@@ -281,7 +299,7 @@ export const content = {
         ],
       },
     ],
-    stackNo: '05', stackTitle: 'Backend stack: .NET, Python, APIs and AWS',
+    stackNo: '06', stackTitle: 'Backend stack: .NET, Python, APIs and AWS',
     stackLead:
       'All the technologies from the trajectory, separated by layer: .NET, Python, APIs and AWS at the center, with messaging, cache, observability, servers and AI sustaining the service in production. The rest is support and the base that keeps operations standing.',
     stack: [
@@ -294,7 +312,7 @@ export const content = {
       ['// servers and operations', 'The base that sustains everything', ['Linux', 'Windows Server', 'Unix', 'Server administration', 'Automation', 'Networks', 'Backups', 'Data security', 'Protheus (TOTVS)']],
       ['// ai and productivity', 'AI-assisted development', ['Devin Cloud', 'AI agents', 'Generative AI applied to development', 'AI automation']],
     ] as [string, string, string[]][],
-    certNo: '06', certTitle: 'AWS certifications and education',
+    certNo: '07', certTitle: 'AWS certifications and education',
     certLead: 'Three AWS certifications on the profile — architecture, development and fundamentals — within a total of 24 certificates.',
     certs: [
       ['AWS · ASSOCIATE', 'Solutions Architect – Associate', 'Designing scalable, secure and cost-efficient architectures on AWS.'],
@@ -307,7 +325,7 @@ export const content = {
       ['Postgraduate degree in Cloud Computing', '2023', 'Instituto de Gestão e Tecnologia da Informação (IGTI), with professional Azure and AWS bootcamps.'],
       ['Information Systems', '2018 — 2022', 'Universidade Paulista (UNIP).'],
     ],
-    principlesNo: '07', principlesTitle: 'How I work',
+    principlesNo: '08', principlesTitle: 'How I work',
     principlesLead: 'Four principles that show up in every system I build — at work or in personal cases.',
     principles: [
       ['Reliability is a feature', 'In financial systems, mistakes cost money and trust. Idempotency, reconciliation and tests are not decoration: they are the product.'],
@@ -315,7 +333,7 @@ export const content = {
       ['Observability from the design', 'A service that only alerts through complaints has already failed twice. Monitoring and automation go into the design, not after the first incident.'],
       ['Decisions with explicit trade-offs', 'Clean Architecture, SOLID and 12 Factors as tools, not dogma: every choice with its cost declared and the discarded alternative recorded.'],
     ],
-    recNo: '08', recTitle: 'Who worked with me',
+    recNo: '09', recTitle: 'Who worked with me',
     recQuote: 'Fast, self-taught learner: grew from IoT projects to servers, infrastructure and cloud, with teamwork and persistence as marks of the path.',
     recWho: 'Leandro Udala Reis · Tech Lead, worked with Marcelo',
     contactTitle: 'Shall we connect?',

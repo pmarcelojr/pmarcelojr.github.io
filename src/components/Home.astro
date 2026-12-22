@@ -53,6 +53,14 @@ const c = content[lang];
       </div>
     </section>
 
+    <section id="expertise">
+      <div class="sec-head"><span class="no">{c.expAreasNo}</span><h2>{c.expAreasTitle}</h2></div>
+      <p class="lead">{c.expAreasLead}</p>
+      <div class="grid">
+        {c.expAreas.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </section>
+
     <section id="anatomia">
       <div class="sec-head"><span class="no">{c.anatomyNo}</span><h2>{c.anatomyTitle}</h2></div>
       <p class="lead">{c.anatomyLead}</p>
