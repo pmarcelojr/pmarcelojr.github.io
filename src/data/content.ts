@@ -16,7 +16,7 @@ export const content = {
     badge: '200 OK · Software Engineer @ Itaú Unibanco',
     h1a: 'Sistemas financeiros ', h1b: 'que não podem errar.',
     lead: 'Backend .NET e Python sobre AWS para produtos de investimento — atualmente no Itaú Unibanco, integrando a nuvem a sistemas legados, com monitoramento e automação. 3x AWS Certified.',
-    ctaCases: 'Ver cases', ctaPdf: 'Baixar perfil em PDF ↓',
+    ctaCases: 'Conheça meu trabalho ↗', ctaTalk: 'Vamos conversar ↗', contactPath: '/contato/', ctaPdf: 'Baixar perfil em PDF ↓',
     pdf: '/assets/marcelo-santos-perfil.pdf',
     stats: [
       ['9+ anos', 'entregando em TI, desde 2017'], ['3x AWS', 'certificações AWS'],
@@ -188,7 +188,7 @@ export const content = {
     badge: '200 OK · Software Engineer @ Itaú Unibanco',
     h1a: 'Financial systems ', h1b: 'that cannot afford to be wrong.',
     lead: 'Backend .NET and Python on AWS for investment products — currently at Itaú Unibanco, integrating the cloud with legacy systems, with monitoring and automation. 3x AWS Certified.',
-    ctaCases: 'See the cases', ctaPdf: 'Download profile as PDF ↓',
+    ctaCases: 'See my work ↗', ctaTalk: "Let's talk ↗", contactPath: '/en/contact/', ctaPdf: 'Download profile as PDF ↓',
     pdf: '/assets/marcelo-santos-profile.pdf',
     stats: [
       ['9+ years', 'delivering in IT, since 2017'], ['3x AWS', 'AWS certifications'],

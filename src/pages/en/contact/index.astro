@@ -2,61 +2,48 @@
 import Base from '../../../layouts/Base.astro';
 import { LINKEDIN } from '../../../data/content';
 ---
-<Base lang="en" title="Contact — Marcelo Santos | Backend .NET and Python" description="Talk to Marcelo Santos about backend .NET and Python, APIs on AWS and legacy integration. Direct channel on LinkedIn.">
-  <div class="wrap">
-    <section>
-      <span class="badge">contact</span>
-      <h1>Shall we <span class="accent">connect?</span></h1>
-      <p class="lead">LinkedIn is the direct channel to talk about backend .NET and Python, APIs on AWS and legacy integration — or to follow the case studies as they come to life.</p>
-      <div class="cta">
-        <a class="btn primary" href={LINKEDIN} target="_blank" rel="noopener">Open LinkedIn ↗</a>
-        <a class="btn" href="https://github.com/pmarcelojr" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn" href="/blog/">Blog</a>
-      </div>
-      <div class="grid">
-        <div class="card"><h3>1 · Context</h3><p>Company, project or study. One sentence sets the scene.</p></div>
-        <div class="card"><h3>2 · Problem</h3><p>What the problem or opportunity is, no detours.</p></div>
-        <div class="card"><h3>3 · Timeline</h3><p>If there is a deadline, say so. It changes reply priority.</p></div>
-      </div>
-      <h2>Build your message</h2>
-      <p class="lead">Fill this in and I will format the text. Copy it and paste on LinkedIn, no thinking about format.</p>
+<Base lang="en" title="Contact — Marcelo Santos | Backend .NET and Python" description="Talk to Marcelo Santos about backend .NET and Python, APIs on AWS and legacy integration.">
+  <div class="wrap wizard">
+    <div class="steps"><span class="step on"><b>1</b> Welcome</span><span class="line"></span><span class="step"><b>2</b> Your details</span><span class="line"></span><span class="step"><b>3</b> Review</span></div>
+    <section class="panel" data-panel="1">
+      <p class="hero-name accent">Let's talk</p>
+      <h1>Financial systems <span class="accent">that cannot afford to be wrong.</span></h1>
+      <p class="lead">I am Marcelo Santos, backend .NET and Python on AWS for investment products, integrating the cloud with legacy systems.</p>
+      <p class="lead">Tell me a bit about what you have in mind. I will draft the message and you send it on LinkedIn, my direct channel.</p>
+      <div class="cta"><button class="btn primary" data-go="2">Start →</button><span class="badge">Takes about 2 minutes</span></div>
+    </section>
+    <section class="panel" data-panel="2" hidden>
+      <h2>Your details</h2>
       <form class="form" id="form-contato">
-        <label>Your name<input name="nome" required autocomplete="name" placeholder="E.g. Ana Silva" /></label>
-        <label>Company or project<input name="empresa" placeholder="E.g. fintech, personal project, study" /></label>
-        <label>Type of conversation
-          <select name="tipo">
-            <option>Professional matter</option>
-            <option>Technical exchange</option>
-            <option>Other</option>
-          </select>
-        </label>
-        <label>Problem or opportunity<textarea name="problema" rows="3" required placeholder="In one or two sentences, no detours"></textarea></label>
-        <label>Timeline, if any<input name="prazo" placeholder="E.g. January, no rush, urgent" /></label>
+        <label>Your name<input name="nome" required autocomplete="name" placeholder="E.g.: Ana Silva" /></label>
+        <label>Company or project<input name="empresa" placeholder="E.g.: fintech, personal project, study" /></label>
+        <label>Type of conversation<select name="tipo"><option>Professional matter</option><option>Technical exchange</option><option>Other</option></select></label>
+        <label>Problem or opportunity<textarea name="problema" rows="4" placeholder="What is the problem, no detours"></textarea></label>
+        <label>Deadline<input name="prazo" placeholder="E.g.: this month, no rush" /></label>
       </form>
-      <div class="template" id="modelo">Fill in the fields above and the message appears here.</div>
+      <div class="cta"><button class="btn" data-go="1">← Back</button><button class="btn primary" data-go="3">Review →</button></div>
+    </section>
+    <section class="panel" data-panel="3" hidden>
+      <h2>Review</h2>
+      <p class="lead">Your message, ready. Copy and paste it on LinkedIn.</p>
+      <pre class="template" id="mensagem"></pre>
       <div class="cta">
-        <button class="btn primary" id="copiar" type="button">Copy message</button>
+        <button class="btn primary" id="copiar">Copy message</button>
         <a class="btn" href={LINKEDIN} target="_blank" rel="noopener">Open LinkedIn ↗</a>
+        <button class="btn" data-go="2">← Edit</button>
       </div>
-      <script>
-        const form = document.getElementById('form-contato');
-        const modelo = document.getElementById('modelo');
-        const montar = () => {
-          const d = new FormData(form);
-          const nome = d.get('nome') || '[name]';
-          const empresa = d.get('empresa') || '[company/project]';
-          modelo.textContent = `Hi Marcelo. I am ${nome}, from ${empresa}.
-Type of conversation: ${d.get('tipo')}
-Problem/opportunity: ${d.get('problema') || '[in one sentence]'}
-Timeline: ${d.get('prazo') || 'no set timeline'}`;
-        };
-        form?.addEventListener('input', montar); montar();
-        document.getElementById('copiar')?.addEventListener('click', async (e) => {
-          await navigator.clipboard.writeText(modelo.textContent);
-          e.currentTarget.textContent = 'Copied ✓';
-        });
-      </script>
-      <p class="lead">Based in São Paulo, Brazil. I reply on LinkedIn.</p>
+      <p class="lead" id="ok" hidden>Copied. Now just paste it on LinkedIn.</p>
     </section>
   </div>
+  <script>
+    const panels=[...document.querySelectorAll('.panel')], steps=[...document.querySelectorAll('.step')];
+    const form=document.getElementById('form-contato'), out=document.getElementById('mensagem');
+    function build(){const d=new FormData(form);const g=k=>(d.get(k)||'').toString().trim();
+      out.textContent=`Hi Marcelo! I am ${g('nome')}${g('empresa')?' ('+g('empresa')+')':''}.\nSubject: ${g('tipo')}.\n${g('problema')}\n${g('prazo')?'Deadline: '+g('prazo')+'.':''}`;}
+    function go(n){panels.forEach(p=>p.hidden=p.dataset.panel!=n);
+      steps.forEach((s,i)=>s.classList.toggle('on',i<n)); if(n==3)build(); scrollTo({top:0,behavior:'smooth'});}
+    document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+    document.getElementById('copiar').onclick=async()=>{await navigator.clipboard.writeText(out.textContent);
+      document.getElementById('ok').hidden=false;};
+  </script>
 </Base>
