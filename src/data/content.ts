@@ -19,8 +19,8 @@ export const content = {
     ctaCases: 'Ver cases', ctaPdf: 'Baixar perfil em PDF ↓',
     pdf: '/assets/marcelo-santos-perfil.pdf',
     stats: [
-      ['9+ anos', 'em TI, desde 2017'], ['3x AWS', 'certificações AWS'],
-      ['3 cases', 'código público no GitHub'], ['Pleno', 'engenharia de TI desde abr/2024'],
+      ['9+ anos', 'entregando em TI, desde 2017'], ['3x AWS', 'certificações AWS'],
+      ['3 cases', 'código público no GitHub'], ['Fundos', 'conta e ordem, domínio financeiro'],
     ],
     aboutNo: '01', aboutTitle: 'Sobre — backend .NET e Python',
     about:
@@ -191,8 +191,8 @@ export const content = {
     ctaCases: 'See the cases', ctaPdf: 'Download profile as PDF ↓',
     pdf: '/assets/marcelo-santos-profile.pdf',
     stats: [
-      ['9+ years', 'in IT, since 2017'], ['3x AWS', 'AWS certifications'],
-      ['3 cases', 'public code on GitHub'], ['Mid-level', 'IT engineering since Apr/2024'],
+      ['9+ years', 'delivering in IT, since 2017'], ['3x AWS', 'AWS certifications'],
+      ['3 cases', 'public code on GitHub'], ['Funds', 'account and order, financial domain'],
     ],
     aboutNo: '01', aboutTitle: 'About — backend .NET and Python',
     about:
