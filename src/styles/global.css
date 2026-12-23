@@ -175,3 +175,6 @@ footer.site p{max-width:62ch;color:var(--muted)}
 footer.site nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0}
 footer.site h3{font-size:1rem;margin-top:28px}
 .chips,.tags{display:flex;flex-wrap:wrap;gap:8px}
+.cta{flex-wrap:nowrap}.cta .btn{white-space:nowrap;padding:11px 16px;font-size:.95rem}
+.grid{align-items:stretch}.card{height:100%}
+@media(max-width:720px){.cta{flex-wrap:wrap}}

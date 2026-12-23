@@ -28,20 +28,20 @@ const c = content[lang];
       </div>
       <div class="terminal" aria-label="GET /marcelo-santos"><span class="m">GET /marcelo-santos</span> <span class="k">→ 200 OK</span>
 {'{'}
-  <span class="k">"nome"</span>: <span class="s">"Marcelo Santos"</span>,
-  <span class="k">"cargo"</span>: <span class="s">"Software Engineer @ Itaú Unibanco"</span>,
-  <span class="k">"area"</span>: <span class="s">"mercado financeiro · produtos de investimento"</span>,
+  <span class="k">{lang==="pt"?'"nome"':'"name"'}</span>: <span class="s">"Marcelo Santos"</span>,
+  <span class="k">{lang==="pt"?'"cargo"':'"role"'}</span>: <span class="s">"Software Engineer @ Itaú Unibanco"</span>,
+  <span class="k">{lang==="pt"?'"area"':'"domain"'}</span>: <span class="s">{lang==="pt"?'"mercado financeiro · produtos de investimento"':'"financial market · investment products"'}</span>,
   <span class="k">"stack"</span>: [<span class="s">".NET Core"</span>, <span class="s">"Python"</span>, <span class="s">"AWS"</span>, <span class="s">"Terraform"</span>],
   <span class="k">"aws"</span>: [<span class="s">"ECS"</span>, <span class="s">"Lambda"</span>, <span class="s">"API Gateway"</span>, <span class="s">"DynamoDB"</span>, <span class="s">"S3"</span>],
-  <span class="k">"integracao"</span>: <span class="s">"cloud ⇄ sistemas legados"</span>,
-  <span class="k">"dados_e_mensageria"</span>: [<span class="s">"Redis"</span>, <span class="s">"Kafka"</span>, <span class="s">"MongoDB"</span>],
-  <span class="k">"observabilidade"</span>: [<span class="s">"Datadog"</span>, <span class="s">"Grafana"</span>, <span class="s">"CloudWatch"</span>],
-  <span class="k">"ia"</span>: <span class="s">"Devin Cloud · desenvolvimento assistido por IA"</span>,
-  <span class="k">"certificacoes_aws"</span>: <span class="n">3</span>,
-  <span class="k">"experiencia_ti_anos"</span>: <span class="s">"9+ (desde 2017)"</span>,
-  <span class="k">"base"</span>: <span class="s">"São Paulo, Brasil"</span>
+  <span class="k">{lang==="pt"?'"integracao"':'"integration"'}</span>: <span class="s">{lang==="pt"?'"cloud ⇄ sistemas legados"':'"cloud ⇄ legacy systems"'}</span>,
+  <span class="k">{lang==="pt"?'"dados_e_mensageria"':'"data_and_messaging"'}</span>: [<span class="s">"Redis"</span>, <span class="s">"Kafka"</span>, <span class="s">"MongoDB"</span>],
+  <span class="k">{lang==="pt"?'"observabilidade"':'"observability"'}</span>: [<span class="s">"Datadog"</span>, <span class="s">"Grafana"</span>, <span class="s">"CloudWatch"</span>],
+  <span class="k">"ia"</span>: <span class="s">{lang==="pt"?'"Devin Cloud · desenvolvimento assistido por IA"':'"Devin Cloud · AI-assisted development"'}</span>,
+  <span class="k">{lang==="pt"?'"certificacoes_aws"':'"aws_certifications"'}</span>: <span class="n">3</span>,
+  <span class="k">{lang==="pt"?'"experiencia_ti_anos"':'"years_in_it"'}</span>: <span class="s">{lang==="pt"?'"9+ (desde 2017)"':'"9+ (since 2017)"'}</span>,
+  <span class="k">"base"</span>: <span class="s">{lang==="pt"?'"São Paulo, Brasil"':'"São Paulo, Brazil"'}</span>
 {'}'}
-<span class="c">// backend .net e python</span></div>
+<span class="c">{lang==="pt"?"// backend .net e python":"// backend .net and python"}</span></div>
     </section>
 
     <section id="sobre">
