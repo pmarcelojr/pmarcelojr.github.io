@@ -8,7 +8,7 @@ const c = content[lang];
 ---
 <Base lang={lang}>
   <div class="wrap">
-    <section>
+    <section id="sobre">
       <div class="hero-grid">
         <div>
           <span class="badge">{c.badge}</span>
@@ -42,21 +42,6 @@ const c = content[lang];
   <span class="k">"base"</span>: <span class="s">{lang==="pt"?'"São Paulo, Brasil"':'"São Paulo, Brazil"'}</span>
 {'}'}
 <span class="c">{lang==="pt"?"// backend .net e python":"// backend .net and python"}</span></div>
-    </section>
-
-    <section id="sobre">
-      <div class="sec-head"><span class="no">{c.aboutNo}</span><h2>{c.aboutTitle}</h2></div>
-      <div class="about-grid">
-        <div>
-          <p class="lead">{c.about}</p>
-          <div class="grid">
-            {c.pillars.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}
-          </div>
-        </div>
-        <figure class="portrait">
-          <img src="/assets/marcelo-londres.jpg" alt={c.photoAlt} width="800" height="1000" loading="lazy" />
-        </figure>
-      </div>
     </section>
 
     <section id="expertise">
