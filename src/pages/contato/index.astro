@@ -10,7 +10,8 @@ import { LINKEDIN } from '../../data/content';
       <h1>Sistemas financeiros <span class="accent">que não podem errar.</span></h1>
       <p class="lead">Sou Marcelo Santos, backend .NET e Python sobre AWS para produtos de investimento, integrando a nuvem a sistemas legados.</p>
       <p class="lead">Conta um pouco do que você tem em mente. Eu monto a mensagem pronta e você envia pelo LinkedIn, meu canal direto.</p>
-      <div class="cta"><button class="btn primary" data-go="2">Começar →</button><span class="badge">Leva cerca de 2 minutos</span></div>
+      <label class="human"><input type="checkbox" id="humano" /> Confirmo que sou humano</label>
+      <div class="cta"><button class="btn primary" id="comecar" data-go="2" disabled>Começar →</button><span class="badge">Leva cerca de 2 minutos</span></div>
     </section>
     <section class="panel" data-panel="2" hidden>
       <h2>Seus dados</h2>
@@ -43,6 +44,7 @@ import { LINKEDIN } from '../../data/content';
       out.textContent=`Olá, Marcelo! Sou ${g('nome')}${g('empresa')?' ('+g('empresa')+')':''}.\nAssunto: ${g('tipo')}.\n${g('problema')}\n${g('prazo')?'Prazo: '+g('prazo')+'.':''}`;}
     function go(n){panels.forEach(p=>p.hidden=p.dataset.panel!=n);
       steps.forEach((s,i)=>s.classList.toggle('on',i<n)); if(n==3)build(); scrollTo({top:0,behavior:'smooth'});}
+    const h=document.getElementById('humano'),c=document.getElementById('comecar');h.onchange=()=>c.disabled=!h.checked;
     document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
     document.getElementById('copiar').onclick=async()=>{await navigator.clipboard.writeText(out.textContent);
       document.getElementById('ok').hidden=false;};
