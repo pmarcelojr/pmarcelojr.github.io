@@ -178,3 +178,12 @@ footer.site h3{font-size:1rem;margin-top:28px}
 .cta{flex-wrap:nowrap}.cta .btn{white-space:nowrap;padding:11px 16px;font-size:.95rem}
 .grid{align-items:stretch}.card{height:100%}
 @media(max-width:720px){.cta{flex-wrap:wrap}}
+.arch{position:relative;max-width:900px;margin:40px auto 0}
+.arch::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(var(--laranja),var(--border))}
+.arch-card{position:relative;width:44%;background:var(--carvao);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:36px}
+.arch-card.right{margin-left:56%}
+.arch-dot{position:absolute;top:28px;width:13px;height:13px;border-radius:50%;background:var(--laranja);box-shadow:0 0 18px var(--laranja)}
+.arch-card.left .arch-dot{right:-13.5%}.arch-card.right .arch-dot{left:-13.5%}
+.arch-no{position:absolute;top:24px;font-family:var(--mono);color:var(--laranja);font-size:.8rem}
+.arch-card.left .arch-no{right:-9%}.arch-card.right .arch-no{left:-9%}
+@media(max-width:760px){.arch::before{left:8px}.arch-card{width:calc(100% - 36px);margin-left:36px}.arch-card.right{margin-left:36px}.arch-dot{display:none}.arch-no{display:none}}
