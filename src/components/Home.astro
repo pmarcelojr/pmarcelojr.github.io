@@ -9,13 +9,19 @@ const c = content[lang];
 <Base lang={lang}>
   <div class="wrap">
     <section>
-      <span class="badge">{c.badge}</span>
-      <h1>{c.h1a}<span class="accent">{c.h1b}</span></h1>
-      <p class="lead">{c.lead}</p>
-      <div class="cta">
-        <a class="btn primary" href="#cases">{c.ctaCases}</a>
-        <a class="btn" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" href={c.pdf} download>{c.ctaPdf}</a>
+      <div class="hero-grid">
+        <div>
+          <span class="badge">{c.badge}</span>
+          <p class="hero-name">Marcelo Santos</p>
+          <h1>{c.h1a}<span class="accent">{c.h1b}</span></h1>
+          <p class="lead">{c.lead}</p>
+          <div class="cta">
+            <a class="btn primary" href="#cases">{c.ctaCases}</a>
+            <a class="btn" href={LINKEDIN} target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn" href={c.pdf} download>{c.ctaPdf}</a>
+          </div>
+        </div>
+        <div class="hero-photo"><img src="/assets/marcelo-londres.jpg" alt={c.photoAlt} width="800" height="1000" /></div>
       </div>
       <div class="stats">
         {c.stats.map(([b, s]) => <div class="stat"><b>{b}</b><span>{s}</span></div>)}

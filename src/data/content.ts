@@ -14,13 +14,13 @@ export const content = {
       ['Stack', '#stack'], ['Certificações', '#certificacoes'], ['Blog', '/blog/'], ['Contato', '/contato/'],
     ],
     badge: '200 OK · Software Engineer @ Itaú Unibanco',
-    h1a: 'Backend .NET e Python para ', h1b: 'sistemas financeiros que não podem errar',
-    lead: 'APIs sobre AWS para produtos de investimento — atualmente no Itaú Unibanco, integrando a nuvem a sistemas legados, com monitoramento e automação. 3x AWS Certified.',
+    h1a: 'Sistemas financeiros ', h1b: 'que não podem errar.',
+    lead: 'Backend .NET e Python sobre AWS para produtos de investimento — atualmente no Itaú Unibanco, integrando a nuvem a sistemas legados, com monitoramento e automação. 3x AWS Certified.',
     ctaCases: 'Ver cases', ctaPdf: 'Baixar perfil em PDF ↓',
     pdf: '/assets/marcelo-santos-perfil.pdf',
     stats: [
       ['9+ anos', 'em TI, desde 2017'], ['3x AWS', 'certificações AWS'],
-      ['3 cases', 'código público com CI verde'], ['Pleno', 'engenharia de TI desde abr/2024'],
+      ['3 cases', 'código público no GitHub'], ['Pleno', 'engenharia de TI desde abr/2024'],
     ],
     aboutNo: '01', aboutTitle: 'Sobre — backend .NET e Python',
     about:
@@ -186,13 +186,13 @@ export const content = {
       ['Stack', '#stack'], ['Certifications', '#certificacoes'], ['Blog', '/blog/'], ['Contact', '/en/contact/'],
     ],
     badge: '200 OK · Software Engineer @ Itaú Unibanco',
-    h1a: 'Backend .NET and Python for ', h1b: 'financial systems that cannot afford to be wrong',
-    lead: 'APIs on AWS for investment products — currently at Itaú Unibanco, integrating the cloud with legacy systems, with monitoring and automation. 3x AWS Certified.',
+    h1a: 'Financial systems ', h1b: 'that cannot afford to be wrong.',
+    lead: 'Backend .NET and Python on AWS for investment products — currently at Itaú Unibanco, integrating the cloud with legacy systems, with monitoring and automation. 3x AWS Certified.',
     ctaCases: 'See the cases', ctaPdf: 'Download profile as PDF ↓',
     pdf: '/assets/marcelo-santos-profile.pdf',
     stats: [
       ['9+ years', 'in IT, since 2017'], ['3x AWS', 'AWS certifications'],
-      ['since 2020', 'at Itaú Unibanco'], ['Mid-level', 'IT engineering since Apr/2024'],
+      ['3 cases', 'public code on GitHub'], ['Mid-level', 'IT engineering since Apr/2024'],
     ],
     aboutNo: '01', aboutTitle: 'About — backend .NET and Python',
     about:
