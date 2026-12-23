@@ -16,13 +16,15 @@ import { LINKEDIN } from '../../../data/content';
     <section class="panel" data-panel="2" hidden>
       <h2>Your details</h2>
       <form class="form" id="form-contato">
-        <label>Your name<input name="nome" required autocomplete="name" placeholder="E.g.: Ana Silva" /></label>
-        <label>Company or project<input name="empresa" placeholder="E.g.: fintech, personal project, study" /></label>
-        <label>Type of conversation<select name="tipo"><option>Professional matter</option><option>Technical exchange</option><option>Other</option></select></label>
-        <label>Problem or opportunity<textarea name="problema" rows="4" placeholder="What is the problem, no detours"></textarea></label>
-        <label>Deadline<input name="prazo" placeholder="E.g.: this month, no rush" /></label>
+        <label>Your name <span class="req">*</span><input name="nome" required autocomplete="name" placeholder="E.g.: Ana Silva" /></label>
+        <label>Email <span class="req">*</span><input name="email" type="email" required autocomplete="email" placeholder="you@company.com" /></label>
+        <label>Company or project <span class="opt">optional</span><input name="empresa" placeholder="E.g.: fintech, personal project, study" /></label>
+        <label>Phone / WhatsApp <span class="opt">optional</span><input name="telefone" autocomplete="tel" placeholder="+55 11 99999-9999" /></label>
+        <label>What brings you here? <span class="req">*</span><select name="tipo"><option>Professional matter</option><option>Technical exchange</option><option>Other</option></select></label>
+        <label class="full">Message <span class="opt">optional</span><textarea name="problema" rows="4" maxlength="2000" placeholder="What is the problem, no detours"></textarea><span class="counter" id="contador">0 / 2,000</span></label>
+        <label>Deadline <span class="opt">optional</span><input name="prazo" placeholder="E.g.: this month, no rush" /></label>
       </form>
-      <div class="cta"><button class="btn" data-go="1">← Back</button><button class="btn primary" data-go="3">Review →</button></div>
+      <div class="wizard-bar"><button class="btn" data-go="1">Back</button><button class="btn primary" data-go="3">Review answers →</button></div>
     </section>
     <section class="panel" data-panel="3" hidden>
       <h2>Review</h2>
@@ -43,9 +45,10 @@ import { LINKEDIN } from '../../../data/content';
     function build(){const d=new FormData(form);const g=k=>(d.get(k)||'').toString().trim();
       out.textContent=`Hi Marcelo! I am ${g('nome')}${g('empresa')?' ('+g('empresa')+')':''}.\nSubject: ${g('tipo')}.\n${g('problema')}\n${g('prazo')?'Deadline: '+g('prazo')+'.':''}`;}
     function go(n){panels.forEach(p=>p.hidden=p.dataset.panel!=n);
-      steps.forEach((s,i)=>s.classList.toggle('on',i<n)); if(n==3)build(); scrollTo({top:0,behavior:'smooth'});}
+      steps.forEach((s,i)=>{s.classList.toggle('on',i<n);s.classList.toggle('done',i<n-1);if(i<n-1)s.querySelector('b').textContent='✓';else s.querySelector('b').textContent=i+1;}); if(n==3)build(); scrollTo({top:0,behavior:'smooth'});}
     const h=document.getElementById('humano'),c=document.getElementById('comecar');h.onchange=()=>c.disabled=!h.checked;
     document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+    const ta=form.querySelector('textarea'),ct=document.getElementById('contador');ta.oninput=()=>ct.textContent=ta.value.length+' / 2.000';
     document.getElementById('copiar').onclick=async()=>{await navigator.clipboard.writeText(out.textContent);
       document.getElementById('ok').hidden=false;};
   </script>
