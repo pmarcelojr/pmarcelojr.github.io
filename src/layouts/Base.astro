@@ -63,6 +63,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script>
       const links = [...document.querySelectorAll('nav.main a[href*="#"]')];
       const map = new Map(links.map(a => [a.getAttribute('href').split('#')[1], a]));
+      addEventListener('scroll',()=>{if(scrollY<300)links.forEach(a=>a.classList.remove('active'))},{passive:true});
       const obs = new IntersectionObserver(es => es.forEach(e => {
         if (e.isIntersecting && map.has(e.target.id)) {
           links.forEach(a => a.classList.remove('active'));
