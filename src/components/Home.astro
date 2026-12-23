@@ -44,45 +44,6 @@ const c = content[lang];
 <span class="c">{lang==="pt"?"// backend .net e python":"// backend .net and python"}</span></div>
     </section>
 
-    <section id="expertise">
-      <div class="sec-head"><span class="no">{c.expAreasNo}</span><h2>{c.expAreasTitle}</h2></div>
-      <p class="lead">{c.expAreasLead}</p>
-      <div class="grid">
-        {c.expAreas.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}
-      </div>
-    </section>
-
-    <section id="anatomia">
-      <div class="sec-head"><span class="no">{c.anatomyNo}</span><h2>{c.anatomyTitle}</h2></div>
-      <p class="lead">{c.anatomyLead}</p>
-      <p class="mono">// {lang === 'pt' ? 'clique numa camada para inspecionar' : 'click a layer to inspect'}</p>
-      <div class="flow" id="flow">
-        {c.layers.map((l, i) => (
-          <>
-            {i > 0 && <span class="arrow" aria-hidden="true">→</span>}
-            <button type="button" class="node" aria-pressed={i === 0 ? 'true' : 'false'} data-layer={i}>
-              <span aria-hidden="true">{l.glyph}</span><b>{l.name}</b><span>{l.sub}</span>
-            </button>
-          </>
-        ))}
-      </div>
-      <div class="card detail" id="archDetail">
-        <h3 id="archTitle">{c.layers[0].title}</h3>
-        <p id="archText">{c.layers[0].text}</p>
-      </div>
-      <script define:vars={{ layers: c.layers }}>
-        const buttons = document.querySelectorAll('[data-layer]');
-        const title = document.getElementById('archTitle');
-        const text = document.getElementById('archText');
-        buttons.forEach((b) => b.addEventListener('click', () => {
-          const i = Number(b.dataset.layer);
-          buttons.forEach((x, j) => x.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
-          title.textContent = layers[i].title;
-          text.textContent = layers[i].text;
-        }));
-      </script>
-    </section>
-
     <section id="cases">
       <div class="sec-head"><span class="no">{c.casesNo}</span><h2>{c.casesTitle}</h2></div>
       <p class="lead">{c.casesLead}</p>
@@ -101,6 +62,30 @@ const c = content[lang];
       </div>
     </section>
 
+
+    <section id="stack">
+      <div class="sec-head"><span class="no">{c.stackNo}</span><h2>{c.stackTitle}</h2></div>
+      <p class="lead">{c.stackLead}</p>
+      <div class="arch">
+        {c.stack.map(([mono, title, items], i) => (
+          <div class={`arch-card ${i%2?'right':'left'}`}><span class="arch-dot"></span><span class="arch-no">0{i+1}</span>
+            <p class="mono">{mono}</p><h3>{title}</h3>
+            <p>{items.map((t) => <span class="tag">{t}</span>)}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+
+    <section id="expertise">
+      <div class="sec-head"><span class="no">{c.expAreasNo}</span><h2>{c.expAreasTitle}</h2></div>
+      <p class="lead">{c.expAreasLead}</p>
+      <div class="grid">
+        {c.expAreas.map(([t, d]) => <div class="card"><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </section>
+
+
     <section id="experiencia">
       <div class="sec-head"><span class="no">{c.expNo}</span><h2>{c.expTitle}</h2></div>
       <p class="lead">{c.expLead}</p>
@@ -115,18 +100,6 @@ const c = content[lang];
       </div>
     </section>
 
-    <section id="stack">
-      <div class="sec-head"><span class="no">{c.stackNo}</span><h2>{c.stackTitle}</h2></div>
-      <p class="lead">{c.stackLead}</p>
-      <div class="grid">
-        {c.stack.map(([mono, title, items]) => (
-          <div class="card">
-            <p class="mono">{mono}</p><h3>{title}</h3>
-            <p>{items.map((t) => <span class="tag">{t}</span>)}</p>
-          </div>
-        ))}
-      </div>
-    </section>
 
     <section id="certificacoes">
       <div class="sec-head"><span class="no">{c.certNo}</span><h2>{c.certTitle}</h2></div>
@@ -141,6 +114,7 @@ const c = content[lang];
       </div>
     </section>
 
+
     <section id="principios">
       <div class="sec-head"><span class="no">{c.principlesNo}</span><h2>{c.principlesTitle}</h2></div>
       <p class="lead">{c.principlesLead}</p>
@@ -148,6 +122,7 @@ const c = content[lang];
         {c.principles.map(([t, d], i) => <div class="card"><p class="mono">// 0{i + 1}</p><h3>{t}</h3><p>{d}</p></div>)}
       </div>
     </section>
+
 
     <section id="recomendacao">
       <div class="sec-head"><span class="no">{c.recNo}</span><h2>{c.recTitle}</h2></div>
@@ -157,6 +132,7 @@ const c = content[lang];
         <p><b>{c.recWho}</b></p>
       </div>
     </section>
+
 
     <section id="contato">
       <h2>{c.contactTitle}</h2>
