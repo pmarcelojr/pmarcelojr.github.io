@@ -187,3 +187,7 @@ footer.site h3{font-size:1rem;margin-top:28px}
 .arch-no{position:absolute;top:24px;font-family:var(--mono);color:var(--laranja);font-size:.8rem}
 .arch-card.left .arch-no{right:-9%}.arch-card.right .arch-no{left:-9%}
 @media(max-width:760px){.arch::before{left:8px}.arch-card{width:calc(100% - 36px);margin-left:36px}.arch-card.right{margin-left:36px}.arch-dot{display:none}.arch-no{display:none}}
+footer.site{border-top:1px solid var(--border);margin-top:96px;padding:56px 0 40px}
+footer.site .wrap{display:grid;gap:6px}
+footer.site p{font-size:.88rem;line-height:1.7;margin:10px 0 0}
+footer.site a{color:var(--laranja);text-decoration:none}
