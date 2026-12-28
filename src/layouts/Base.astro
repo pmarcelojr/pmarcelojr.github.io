@@ -51,11 +51,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         <b style="color:var(--branco)">Marcelo Santos</b><br />
         Backend .NET {lang === 'pt' ? 'e' : 'and'} Python · APIs · AWS<br />
         3x AWS Certified · São Paulo, Brasil
-        <nav aria-label={lang === 'pt' ? 'Navegação do rodapé' : 'Footer navigation'}>
-          {c.footerNav.map(([label, href]) => <a href={href.startsWith('#') ? `${base}${href}` : href}>{label}</a>)}
-          <a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn ↗</a>
-        </nav>
-        <h3>{c.editorialTitle}</h3>
+        
         {c.editorial.map((p) => <p>{p}</p>)}
         <p>{c.copyright}</p>
       </div>
